@@ -1,0 +1,1134 @@
+<!DOCTYPE html>
+<html lang="ms" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0,maximum-scale=1.0,user-scalable=no">
+<meta name="theme-color" content="#1e1b4b">
+<title>Profil Pembelajaran 3D Raihan — Darjah 6</title>
+<style>
+:root{
+  --bg1:#0f172a;--bg2:#1e1b4b;--bg3:#3b0764;
+  --surf:rgba(255,255,255,.09);--surf-s:rgba(15,23,42,.78);--card:rgba(255,255,255,.11);
+  --brd:rgba(255,255,255,.22);--txt:#f8fafc;--soft:#cbd5e1;
+  --acc:#38bdf8;--gold:#facc15;--grn:#22c55e;--red:#f43f5e;
+  --shd:0 18px 46px rgba(0,0,0,.44);--r:22px;
+  --font:"Fredoka","Nunito","SF Pro Rounded","Segoe UI",system-ui,-apple-system,sans-serif;
+}
+html[data-theme="light"]{
+  --bg1:#e0f2fe;--bg2:#fce7f3;--bg3:#fef9c3;
+  --surf:rgba(255,255,255,.8);--surf-s:rgba(255,255,255,.94);--card:rgba(255,255,255,.9);
+  --brd:rgba(15,23,42,.13);--txt:#0f172a;--soft:#475569;
+  --shd:0 14px 34px rgba(30,41,59,.14);
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent;}
+html,body{margin:0;padding:0;min-height:100%;font-family:var(--font);color:var(--txt);background:linear-gradient(135deg,var(--bg1),var(--bg2) 52%,var(--bg3));overflow-x:hidden;}
+body{padding-bottom:48px;}
+#bgC,#fxC{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;}
+#bgC{z-index:0;}#fxC{z-index:120;}
+.wrap{position:relative;z-index:2;max-width:1260px;margin:0 auto;padding:12px 14px 32px;}
+.glass{background:var(--surf);-webkit-backdrop-filter:blur(15px);backdrop-filter:blur(15px);border:1px solid var(--brd);border-radius:var(--r);box-shadow:var(--shd);}
+.hidden{display:none!important;}
+.fade{animation:fd .35s ease both;}
+@keyframes fd{from{opacity:0;transform:translateY(12px);}to{opacity:1;transform:none;}}
+
+/* Topbar */
+.top{position:sticky;top:8px;z-index:50;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;padding:9px 15px;margin-bottom:16px;background:var(--surf-s);-webkit-backdrop-filter:blur(15px);backdrop-filter:blur(15px);border:1px solid var(--brd);border-radius:999px;box-shadow:var(--shd);}
+.brand{display:flex;align-items:center;gap:10px;border:none;background:none;color:var(--txt);font:inherit;cursor:pointer;padding:0;text-align:left;}
+.brand-ico{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(135deg,#f472b6,#8b5cf6,#38bdf8);color:#fff;font-weight:800;}
+.brand small{display:block;color:var(--soft);font-size:.73rem;}
+.acts{display:flex;gap:7px;flex-wrap:wrap;align-items:center;}
+.btn{border:1px solid var(--brd);background:var(--surf);color:var(--txt);border-radius:999px;padding:7px 13px;font:inherit;font-size:.83rem;font-weight:700;display:inline-flex;align-items:center;gap:6px;cursor:pointer;transition:transform .16s,background .2s;}
+.btn:hover{transform:translateY(-2px);background:rgba(255,255,255,.2);}
+.btn:active{transform:scale(.95);}
+.btn.pri{background:linear-gradient(135deg,#0ea5e9,#8b5cf6);color:#fff;border-color:transparent;}
+.btn.suc{background:linear-gradient(135deg,#10b981,#06b6d4);color:#fff;border-color:transparent;}
+.btn.wrn{background:linear-gradient(135deg,#f59e0b,#ec4899);color:#fff;border-color:transparent;}
+.btn.dng{background:linear-gradient(135deg,#f43f5e,#be123c);color:#fff;border-color:transparent;}
+.btn.act{background:linear-gradient(135deg,#facc15,#f97316);color:#111827;border-color:transparent;}
+
+/* Hero */
+.hero{display:grid;grid-template-columns:1.25fr 1fr;gap:16px;padding:20px;margin-bottom:18px;position:relative;overflow:hidden;}
+.hero::before{content:"";position:absolute;width:260px;height:260px;border-radius:50%;background:radial-gradient(circle,rgba(236,72,153,.3),transparent 70%);top:-100px;right:-60px;pointer-events:none;}
+.prof-l{display:flex;align-items:center;gap:16px;position:relative;z-index:1;}
+.av-ring{width:102px;height:102px;flex-shrink:0;border-radius:50%;padding:4px;background:conic-gradient(#38bdf8,#a855f7,#ec4899,#facc15,#22c55e,#38bdf8);animation:sp 14s linear infinite;cursor:pointer;}
+.av-in{width:100%;height:100%;border-radius:50%;overflow:hidden;animation:sp 14s linear infinite reverse;display:grid;place-items:center;background:#0f172a;}
+@keyframes sp{to{transform:rotate(360deg);}}
+.prof-m h1{margin:0 0 4px;font-size:clamp(1.35rem,2.5vw,2rem);background:linear-gradient(90deg,#38bdf8,#f472b6,#facc15);-webkit-background-clip:text;background-clip:text;color:transparent;}
+.prof-m p{margin:0 0 9px;color:var(--soft);font-size:.9rem;}
+.tags{display:flex;flex-wrap:wrap;gap:7px;}
+.tag{padding:4px 11px;border-radius:999px;font-size:.76rem;font-weight:700;background:rgba(255,255,255,.12);border:1px solid var(--brd);}
+.kpis{display:grid;grid-template-columns:1fr 1fr;gap:9px;align-content:center;position:relative;z-index:1;}
+.kpi{padding:11px 13px;border-radius:15px;background:rgba(255,255,255,.08);border:1px solid var(--brd);}
+.kpi b{display:block;font-size:1.3rem;}
+.kpi span{font-size:.74rem;color:var(--soft);}
+
+/* 3D Stage */
+.stage-card{padding:18px 14px 20px;margin-bottom:18px;}
+.shd{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:10px;}
+.shd h2{margin:0;font-size:1.22rem;}
+.stage3d{position:relative;width:100%;height:375px;-webkit-perspective:1200px;perspective:1200px;overflow:hidden;border-radius:18px;background:radial-gradient(circle at 50% 48%,rgba(56,189,248,.18),rgba(168,85,247,.08) 44%,transparent 74%);cursor:grab;touch-action:pan-y;user-select:none;-webkit-user-select:none;}
+.stage3d:active{cursor:grabbing;}
+.scene{position:absolute;inset:0;display:grid;place-items:center;-webkit-transform-style:preserve-3d;transform-style:preserve-3d;}
+.ring-d{position:absolute;width:min(600px,88vw);height:min(600px,88vw);border-radius:50%;border:2px dashed rgba(255,255,255,.2);transform:rotateX(70deg);pointer-events:none;}
+.ring-d.i{width:min(410px,68vw);height:min(410px,68vw);border-color:rgba(56,189,248,.3);}
+.core{position:absolute;width:110px;height:110px;border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;background:radial-gradient(circle at 30% 30%,#fde047,#f472b6 55%,#4f46e5);box-shadow:0 0 38px rgba(244,114,182,.55),0 0 70px rgba(56,189,248,.35);color:#fff;font-weight:800;font-size:.76rem;pointer-events:none;z-index:5;transition:opacity .3s,transform .3s;}
+.core span{font-size:1.65rem;line-height:1;}
+.cring{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;-webkit-transform-style:preserve-3d;transform-style:preserve-3d;}
+.scard3d{position:absolute;width:228px;min-height:252px;padding:16px 14px;border-radius:22px;color:#fff;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:space-between;text-align:center;border:2px solid rgba(255,255,255,.35);box-shadow:0 16px 40px rgba(0,0,0,.42);transition:box-shadow .22s,border-color .22s;will-change:transform,opacity;}
+.scard3d.front{border-color:#fde047;box-shadow:0 22px 52px rgba(0,0,0,.52),0 0 26px rgba(250,204,21,.48);}
+.sico3d{width:70px;height:70px;border-radius:20px;background:rgba(255,255,255,.22);display:grid;place-items:center;margin-bottom:4px;}
+.scard3d h3{margin:3px 0 2px;font-size:1.15rem;}
+.scard3d small{font-size:.75rem;opacity:.92;}
+.bar{width:100%;height:9px;border-radius:999px;background:rgba(0,0,0,.28);overflow:hidden;}
+.bar>i{display:block;height:100%;border-radius:999px;background:linear-gradient(90deg,#fde047,#4ade80);transition:width .4s;}
+.ochip{margin-top:6px;padding:5px 13px;border-radius:999px;background:rgba(255,255,255,.93);color:#0f172a;font-size:.76rem;font-weight:800;}
+
+.sctrl{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:12px;padding:11px 14px;border-radius:16px;background:rgba(255,255,255,.08);border:1px solid var(--brd);}
+.spot{display:flex;align-items:center;gap:10px;flex:1;min-width:210px;}
+.spot small{color:var(--soft);display:block;}
+.strip{display:grid;grid-template-columns:repeat(6,1fr);gap:8px;margin-top:12px;}
+.sbtn{border:1px solid var(--brd);background:var(--card);color:var(--txt);border-radius:14px;padding:9px 6px;cursor:pointer;font:inherit;text-align:center;display:flex;flex-direction:column;align-items:center;gap:3px;transition:transform .16s,border-color .16s;}
+.sbtn:hover{transform:translateY(-2px);}
+.sbtn.act{border-color:var(--gold);box-shadow:0 0 14px rgba(250,204,21,.32);}
+.sbtn small{color:var(--soft);font-size:.7rem;font-weight:700;}
+.sbtn strong{font-size:.82rem;}
+
+/* Dashboard */
+.dgrid{display:grid;grid-template-columns:1.05fr 1.25fr;gap:16px;margin-bottom:18px;}
+.panel{padding:18px;}
+.panel h2{margin:0 0 12px;font-size:1.15rem;display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;}
+.donut-lay{display:grid;grid-template-columns:210px 1fr;gap:16px;align-items:center;}
+.dbox{position:relative;width:205px;height:205px;margin:0 auto;}
+.dbox svg{width:100%;height:100%;transform:rotate(-90deg);}
+.dcen{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;pointer-events:none;text-align:center;}
+.dcen b{font-size:1.95rem;line-height:1;}
+.dcen span{font-size:.78rem;color:var(--soft);margin-top:3px;}
+.lrow{display:flex;align-items:center;justify-content:space-between;padding:7px 10px;border-radius:11px;background:rgba(255,255,255,.06);font-size:.84rem;margin-bottom:6px;}
+.lrow i{width:11px;height:11px;border-radius:50%;display:inline-block;margin-right:7px;}
+.mlist{display:flex;flex-direction:column;gap:9px;}
+.mitem{padding:8px 10px;border-radius:13px;background:rgba(255,255,255,.06);border:1px solid transparent;cursor:pointer;transition:transform .16s,border-color .16s;}
+.mitem:hover{transform:translateX(3px);border-color:var(--brd);}
+.mtop{display:flex;justify-content:space-between;font-size:.86rem;font-weight:700;margin-bottom:4px;}
+.mtrk{height:10px;border-radius:999px;background:rgba(128,128,128,.25);overflow:hidden;}
+.mfil{height:100%;border-radius:999px;transition:width .45s;}
+.badges{display:grid;grid-template-columns:repeat(6,1fr);gap:9px;}
+.bdg{padding:11px 7px;border-radius:15px;text-align:center;border:1px solid var(--brd);background:rgba(255,255,255,.05);opacity:.48;}
+.bdg.on{opacity:1;background:linear-gradient(135deg,rgba(250,204,21,.22),rgba(236,72,153,.18));border-color:rgba(250,204,21,.55);}
+.bdg .e{font-size:1.65rem;}.bdg strong{display:block;font-size:.76rem;}.bdg small{font-size:.66rem;color:var(--soft);}
+
+/* Subtopic */
+.vhdr{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:16px 18px;margin-bottom:16px;}
+.vgrp{display:flex;align-items:center;gap:12px;}
+.emblem{width:58px;height:58px;border-radius:16px;display:grid;place-items:center;flex-shrink:0;}
+.vgrp h2{margin:0;font-size:clamp(1.2rem,2.3vw,1.7rem);}.vgrp p{margin:3px 0 0;color:var(--soft);font-size:.85rem;}
+.stgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:14px;}
+.stcard{padding:16px;display:flex;flex-direction:column;gap:10px;cursor:pointer;border:1px solid var(--brd);transition:transform .18s,border-color .18s;}
+.stcard:hover{transform:translateY(-4px);border-color:var(--gold);}
+.stlvls{display:grid;grid-template-columns:1fr 1fr;gap:8px;}
+.lv{padding:7px 9px;border-radius:11px;background:rgba(255,255,255,.07);font-size:.74rem;}
+.lv b{display:flex;justify-content:space-between;margin-bottom:3px;}
+
+/* Quiz */
+.qshell{padding:18px;max-width:940px;margin:0 auto;}
+.qtop{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:10px;}
+.filters{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px;}
+.fchip{padding:6px 11px;border-radius:999px;border:1px solid var(--brd);background:rgba(255,255,255,.08);color:var(--txt);font:inherit;font-size:.76rem;font-weight:700;cursor:pointer;}
+.fchip.act{background:linear-gradient(135deg,#38bdf8,#8b5cf6);color:#fff;border-color:transparent;}
+.qtrk{height:9px;border-radius:999px;background:rgba(128,128,128,.26);overflow:hidden;margin-bottom:14px;}
+.qfil{height:100%;border-radius:999px;background:linear-gradient(90deg,#38bdf8,#a855f7,#ec4899,#facc15);transition:width .3s;}
+.qmeta{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:12px;}
+.lpill{padding:4px 12px;border-radius:999px;font-size:.76rem;font-weight:800;color:#fff;}
+.lpill.med{background:linear-gradient(135deg,#0ea5e9,#10b981);}
+.lpill.high{background:linear-gradient(135deg,#f97316,#e11d48);}
+.vstage{width:100%;min-height:175px;max-height:225px;border-radius:16px;margin-bottom:14px;padding:10px;background:linear-gradient(135deg,rgba(255,255,255,.11),rgba(255,255,255,.04));border:1px solid var(--brd);display:flex;align-items:center;justify-content:center;overflow:hidden;}
+.vstage svg{max-width:100%;max-height:198px;height:auto;width:auto;}
+.qtxt{font-size:clamp(1.06rem,2vw,1.3rem);line-height:1.48;font-weight:700;margin:0 0 16px;}
+.choices{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:14px;}
+.cbtn{border:2px solid var(--brd);border-radius:18px;padding:15px 14px;background:var(--card);color:var(--txt);font:inherit;font-size:1.01rem;font-weight:700;cursor:pointer;display:flex;align-items:center;gap:12px;text-align:left;min-height:70px;transition:transform .15s,border-color .15s,background .18s;}
+.cbtn:hover:not(:disabled){transform:translateY(-2px);border-color:var(--acc);}
+.ckey{width:38px;height:38px;border-radius:12px;display:grid;place-items:center;flex-shrink:0;background:linear-gradient(135deg,#38bdf8,#8b5cf6);color:#fff;font-weight:800;}
+.cbtn.ok{border-color:#22c55e!important;background:rgba(34,197,94,.24)!important;animation:pop .32s;}
+.cbtn.ok .ckey{background:#22c55e;}
+.cbtn.bad{border-color:#f43f5e!important;background:rgba(244,63,94,.24)!important;animation:shk .32s;}
+.cbtn.bad .ckey{background:#f43f5e;}
+@keyframes pop{50%{transform:scale(1.03);}}
+@keyframes shk{25%{transform:translateX(-6px);}75%{transform:translateX(6px);}}
+.fb{padding:11px 14px;border-radius:13px;margin-bottom:11px;font-weight:800;display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;}
+.fb.ok{background:rgba(34,197,94,.22);border:1px solid #22c55e;color:#bbf7d0;}
+.fb.bad{background:rgba(244,63,94,.22);border:1px solid #f43f5e;color:#fecdd3;}
+html[data-theme="light"] .fb.ok{color:#14532d;}html[data-theme="light"] .fb.bad{color:#881337;}
+.note{border-radius:15px;padding:12px 14px;margin-bottom:14px;background:linear-gradient(135deg,rgba(250,204,21,.16),rgba(56,189,248,.12));border:1px solid rgba(250,204,21,.45);line-height:1.48;font-size:.92rem;}
+.note b{display:block;color:var(--gold);margin-bottom:3px;}
+html[data-theme="light"] .note b{color:#b45309;}
+.qnav{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;}
+.qmap{display:grid;grid-template-columns:repeat(10,1fr);gap:5px;margin-top:14px;padding:10px;border-radius:15px;background:rgba(0,0,0,.18);border:1px solid var(--brd);}
+.qd{border:1px solid var(--brd);border-radius:8px;padding:6px 2px;font:inherit;font-size:.76rem;font-weight:800;cursor:pointer;background:rgba(255,255,255,.08);color:var(--txt);}
+.qd.ok{background:#16a34a;color:#fff;border-color:#4ade80;}
+.qd.bad{background:#e11d48;color:#fff;border-color:#fb7185;}
+.qd.hi{box-shadow:inset 0 -3px 0 #facc15;}
+.qd.cur{outline:3px solid #38bdf8;outline-offset:1px;}
+
+/* Modal & Toast */
+.mb{position:fixed;inset:0;z-index:100;background:rgba(2,6,23,.72);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);display:flex;align-items:center;justify-content:center;padding:14px;}
+.mc{width:min(520px,100%);max-height:88vh;overflow:auto;padding:20px;border-radius:22px;background:var(--surf-s);border:1px solid var(--brd);box-shadow:var(--shd);}
+.mc h3{margin:0 0 12px;}
+.fld{display:flex;flex-direction:column;gap:4px;margin-bottom:11px;}
+.fld label{font-size:.82rem;font-weight:700;color:var(--soft);}
+.fld input,.fld select{padding:9px 11px;border-radius:11px;border:1px solid var(--brd);background:rgba(255,255,255,.1);color:var(--txt);font:inherit;}
+html[data-theme="light"] .fld input,html[data-theme="light"] .fld select{background:#fff;}
+.toast{position:fixed;bottom:16px;left:50%;transform:translateX(-50%);z-index:130;padding:9px 16px;border-radius:999px;background:#0f172a;color:#fff;font-weight:700;font-size:.86rem;border:1px solid rgba(255,255,255,.22);box-shadow:0 10px 26px rgba(0,0,0,.45);}
+.foot{text-align:center;color:var(--soft);font-size:.76rem;margin-top:20px;}
+
+@media(max-width:1000px){.hero,.dgrid{grid-template-columns:1fr;}.strip{grid-template-columns:repeat(3,1fr);}.badges{grid-template-columns:repeat(3,1fr);}}
+@media(max-width:660px){.prof-l{flex-direction:column;text-align:center;}.tags{justify-content:center;}.donut-lay,.choices{grid-template-columns:1fr;}.qmap{grid-template-columns:repeat(5,1fr);}.stage3d{height:330px;}.scard3d{width:190px;min-height:224px;}.strip,.badges{grid-template-columns:repeat(2,1fr);}.top{border-radius:18px;}}
+@media print{body{background:#fff!important;color:#000!important;}#bgC,#fxC,.top,.stage-card,.no-print{display:none!important;}.glass{background:#fff!important;box-shadow:none!important;border:1px solid #ccc!important;color:#000!important;}}
+</style>
+</head>
+<body>
+<canvas id="bgC"></canvas>
+<canvas id="fxC"></canvas>
+
+<div class="wrap">
+  <header class="top no-print">
+    <button class="brand" id="btnHome">
+      <div class="brand-ico">R6</div>
+      <div><strong id="brandTxt">Galaksi Ilmu Raihan</strong><small>KSSR Semakan Tahun 6 • 3D Orbit</small></div>
+    </button>
+    <div class="acts">
+      <button class="btn" id="btnAudio">🔊 Audio: ON</button>
+      <button class="btn" id="btnTheme">🌙 Tema</button>
+      <button class="btn suc" id="btnExport">⬇️ Muat Turun</button>
+      <button class="btn pri" id="btnProf">✏️ Profil</button>
+    </div>
+  </header>
+
+  <!-- HUB -->
+  <main id="hubView" class="fade">
+    <section class="hero glass">
+      <div class="prof-l">
+        <div class="av-ring" id="avClick"><div class="av-in" id="avSvg"></div></div>
+        <div class="prof-m">
+          <h1 id="pTitle">Raihan — Murid Darjah 6</h1>
+          <p id="pSchool">Sekolah Kebangsaan • Kurikulum KSSR Semakan Terkini</p>
+          <div class="tags">
+            <span class="tag" id="tClass">🎓 Darjah 6 Cemerlang</span>
+            <span class="tag" id="tLvl">⭐ Tahap 1: Penjelajah Ilmu</span>
+            <span class="tag" id="tStr">🔥 Streak: 0</span>
+            <span class="tag" id="tBank">📚 6 Subjek • 30 Subtopik • 1,500 Soalan</span>
+          </div>
+        </div>
+      </div>
+      <div class="kpis">
+        <div class="kpi"><b id="kAns" style="color:#38bdf8;">0 / 1,500</b><span>Soalan Dijawab</span></div>
+        <div class="kpi"><b id="kAcc" style="color:#4ade80;">0%</b><span>Ketepatan</span></div>
+        <div class="kpi"><b id="kHi" style="color:#fb923c;">0</b><span>KBAT Tinggi Betul</span></div>
+        <div class="kpi"><b id="kStar" style="color:#facc15;">0 ⭐</b><span>Bintang</span></div>
+      </div>
+    </section>
+
+    <section class="stage-card glass">
+      <div class="shd">
+        <h2>🪐 Profil Subjek 3D Interaktif</h2>
+        <div style="display:flex;gap:7px;flex-wrap:wrap;">
+          <button class="btn act" id="mOrbit">🌌 Orbit 3D</button>
+          <button class="btn" id="mCar">🎠 Carousel 3D</button>
+          <button class="btn" id="btnAuto">⏸️ Auto: ON</button>
+        </div>
+      </div>
+      <div class="stage3d" id="stage3d">
+        <div class="scene">
+          <div class="ring-d"></div><div class="ring-d i"></div>
+          <div class="core" id="corePl"><span>🚀</span><strong id="coreNm">RAIHAN</strong><small>Darjah 6</small></div>
+          <div class="cring" id="cring"></div>
+        </div>
+      </div>
+      <div class="sctrl">
+        <div class="spot">
+          <div id="spIco" style="width:44px;height:44px;border-radius:13px;display:grid;place-items:center;flex-shrink:0;"></div>
+          <div><strong id="spNm">Inggeris</strong><small id="spMeta"></small></div>
+        </div>
+        <div style="display:flex;gap:7px;flex-wrap:wrap;">
+          <button class="btn" id="btnPrev3d">◀ Kiri</button>
+          <button class="btn wrn" id="btnOpenSub">🚀 Buka Subjek</button>
+          <button class="btn" id="btnNext3d">Kanan ▶</button>
+        </div>
+      </div>
+      <div class="strip" id="strip"></div>
+    </section>
+
+    <section class="dgrid">
+      <div class="panel glass">
+        <h2><span>🍩 Graf Donat Prestasi</span><small style="color:var(--soft);font-size:.75rem;">Ringkasan Keseluruhan</small></h2>
+        <div class="donut-lay">
+          <div class="dbox"><svg viewBox="0 0 220 220" id="dSvg"></svg><div class="dcen"><b id="dPct">0%</b><span id="dSub">Ketepatan</span></div></div>
+          <div id="dLeg"></div>
+        </div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px;" class="no-print">
+          <button class="btn suc" id="qPng">🖼️ PNG</button>
+          <button class="btn pri" id="qCsv">📊 CSV</button>
+          <button class="btn wrn" id="qPrn">🖨️ PDF/Cetak</button>
+        </div>
+      </div>
+      <div class="panel glass">
+        <h2><span>📈 Penguasaan Subjek</span><small id="ovCnt" style="color:var(--soft);font-size:.76rem;">0 dijawab</small></h2>
+        <div class="mlist" id="mlist"></div>
+      </div>
+    </section>
+
+    <section class="panel glass">
+      <h2><span>🏆 Lencana Pencapaian</span><small id="bCnt" style="color:var(--soft);font-size:.76rem;">0 / 6 Dibuka</small></h2>
+      <div class="badges" id="badges"></div>
+    </section>
+  </main>
+
+  <!-- SUBTOPICS -->
+  <section id="subView" class="hidden fade">
+    <div class="vhdr glass">
+      <div class="vgrp">
+        <div class="emblem" id="svIco"></div>
+        <div><h2 id="svNm"></h2><p id="svDesc"></p></div>
+      </div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;">
+        <button class="btn" id="btnBackHub">⬅️ Kembali 3D</button>
+        <button class="btn suc" id="btnCsvSubj">⬇️ CSV Subjek</button>
+      </div>
+    </div>
+    <div class="stgrid" id="stgrid"></div>
+  </section>
+
+  <!-- QUIZ -->
+  <section id="quizView" class="hidden fade">
+    <div class="qshell glass">
+      <div class="qtop">
+        <button class="btn" id="btnBackSub">⬅️ Subtopik</button>
+        <div style="text-align:center;flex:1;">
+          <strong id="qTitle"></strong>
+          <div id="qMini" style="font-size:.76rem;color:var(--soft);"></div>
+        </div>
+        <div style="display:flex;gap:6px;">
+          <button class="btn" id="btnSpeak">🗣️ Baca</button>
+          <button class="btn" id="btnRstSub">🔄 Reset</button>
+        </div>
+      </div>
+      <div class="filters" id="fRow">
+        <button class="fchip act" data-f="all">Semua (50)</button>
+        <button class="fchip" data-f="med">Sederhana (25)</button>
+        <button class="fchip" data-f="high">Tinggi / KBAT (25)</button>
+        <button class="fchip" data-f="un">Belum</button>
+        <button class="fchip" data-f="bad">Salah</button>
+      </div>
+      <div class="qtrk"><div class="qfil" id="qFil" style="width:2%;"></div></div>
+      <div class="qmeta"><span class="tag" id="qNum">Soalan 1/50</span><span class="lpill med" id="qLvl">Aras Sederhana</span></div>
+      <div class="vstage" id="vStage"></div>
+      <p class="qtxt" id="qTxt"></p>
+      <div class="choices" id="chBox"></div>
+      <div class="fb hidden" id="fbBox"></div>
+      <div class="note hidden" id="ntBox"><b>💡 Nota Cara Dapatkan Jawapan:</b><div id="ntTxt"></div></div>
+      <div class="qnav">
+        <button class="btn" id="btnQP">◀ Sebelum</button>
+        <div style="display:flex;gap:7px;flex-wrap:wrap;">
+          <button class="btn wrn" id="btnNote">💡 Lihat Nota</button>
+          <button class="btn" id="btnMap">🗺️ Peta 1–50</button>
+        </div>
+        <button class="btn pri" id="btnQN">Seterusnya ▶</button>
+      </div>
+      <div class="qmap hidden" id="qMap"></div>
+    </div>
+  </section>
+
+  <footer class="foot">100% HTML5, CSS3 &amp; JavaScript moden (tiada pustaka luaran diperlukan) • Sesuai untuk Safari, Chrome, Edge &amp; GitHub Pages • Kemajuan disimpan automatik.</footer>
+</div>
+
+<!-- Profile Modal -->
+<div class="mb hidden" id="profM">
+  <div class="mc">
+    <h3>✏️ Ubah Profil Raihan</h3>
+    <div class="fld"><label>Nama Murid</label><input id="inN" maxlength="28"></div>
+    <div class="fld"><label>Kelas</label><input id="inC" maxlength="32"></div>
+    <div class="fld"><label>Sekolah</label><input id="inS" maxlength="60"></div>
+    <div class="fld"><label>Warna Avatar</label><select id="inA"><option value="0">Biru Galaksi</option><option value="1">Ungu Ceria</option><option value="2">Hijau Zamrud</option><option value="3">Oren Bintang</option></select></div>
+    <div style="display:flex;justify-content:flex-end;gap:8px;"><button class="btn" id="clP">Batal</button><button class="btn pri" id="svP">💾 Simpan</button></div>
+  </div>
+</div>
+
+<!-- Export Modal -->
+<div class="mb hidden" id="expM">
+  <div class="mc">
+    <h3>⬇️ Muat Turun &amp; Sandaran Prestasi</h3>
+    <div style="display:grid;gap:9px;margin:10px 0 14px;">
+      <button class="btn suc" id="ePng" style="justify-content:center;padding:11px;">🖼️ Kad Graf Donat Prestasi (PNG)</button>
+      <button class="btn pri" id="eCsv" style="justify-content:center;padding:11px;">📊 Laporan Semua Subtopik (CSV / Excel)</button>
+      <button class="btn wrn" id="ePrn" style="justify-content:center;padding:11px;">🖨️ Cetak / Simpan sebagai PDF</button>
+      <button class="btn" id="eJsn" style="justify-content:center;padding:11px;">💾 Sandaran Kemajuan (JSON)</button>
+      <label class="btn" style="justify-content:center;padding:11px;cursor:pointer;">📂 Pulihkan Sandaran (Import JSON)<input type="file" id="iJsn" accept=".json,application/json" hidden></label>
+      <button class="btn dng" id="eRst" style="justify-content:center;padding:10px;">🗑️ Padam Semua Rekod</button>
+    </div>
+    <div style="display:flex;justify-content:flex-end;"><button class="btn" id="clE">Tutup</button></div>
+  </div>
+</div>
+
+<script>
+(()=>{
+"use strict";
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+
+/* ── 1. AUDIO ── */
+const SFX={
+  ctx:null,on:true,
+  init(){if(!this.ctx){const A=window.AudioContext||window.webkitAudioContext;if(A)this.ctx=new A();}if(this.ctx&&this.ctx.state==="suspended")this.ctx.resume().catch(()=>{});},
+  t(f,d=.11,ty="sine",v=.11,dl=0){if(!this.on)return;try{this.init();if(!this.ctx)return;const t=this.ctx.currentTime+dl,o=this.ctx.createOscillator(),g=this.ctx.createGain();o.type=ty;o.frequency.setValueAtTime(f,t);g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(v,t+.015);g.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(g);g.connect(this.ctx.destination);o.start(t);o.stop(t+d+.02);}catch(e){}},
+  click(){this.t(520,.05,"triangle",.08);},
+  sw(){this.t(240,.08,"sine",.06);this.t(360,.08,"sine",.05,.04);},
+  ok(){this.t(523,.12,"triangle",.12,0);this.t(659,.12,"triangle",.12,.08);this.t(784,.2,"triangle",.13,.16);},
+  fan(){[523,659,784,1046].forEach((f,i)=>this.t(f,.2,"triangle",.12,i*.08));},
+  bad(){this.t(250,.14,"sawtooth",.06,0);this.t(195,.2,"sawtooth",.05,.1);},
+  say(txt,lang="ms-MY"){if(!("speechSynthesis" in window))return toast("Pelayar tidak menyokong bacaan suara.");try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(txt);u.lang=lang;u.rate=.96;speechSynthesis.speak(u);}catch(e){}}
+};
+
+/* ── 2. PRNG & HELPERS ── */
+function hash(s){let h=2166136261;for(let i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619);}return h>>>0;}
+function rngOf(s){let a=hash(s);return()=>{let t=a+=0x6D2B79F5;t=Math.imul(t^(t>>>15),t|1);t^=t+Math.imul(t^(t>>>7),t|61);return((t^(t>>>14))>>>0)/4294967296;};}
+const fmt=n=>Number(n).toLocaleString("ms-MY");
+const mq=(lv,q,ok,bad,nt,vs)=>({lv,q,ok:String(ok),bad:String(bad),nt,vs});
+
+/* ── 3. SUBJECTS (KSSR SEMAKAN TAHUN 6) ── */
+const SUBJS=[
+  {id:"en",name:"Inggeris",full:"Bahasa Inggeris",lang:"en-GB",col:"#0ea5e9",grad:"linear-gradient(135deg,#0284c7,#38bdf8 55%,#6366f1)",desc:"CEFR Academy Stars Year 6 — Tatabahasa, Kosa Kata & KBAT.",
+   subs:[
+     {id:"en1",c:"Unit 1–2",t:"Emergency & Life in the Past",d:"Past Continuous, safety & used to / didn't use to."},
+     {id:"en2",c:"Unit 3–4",t:"Adventure Time & Cool Jobs",d:"Present Perfect (has/have+V3), since/for & careers."},
+     {id:"en3",c:"Unit 5–6",t:"Getting Around & How It's Made",d:"Passive Voice, transport & manufacturing process."},
+     {id:"en4",c:"Unit 7–10",t:"Music, Stories & Mysteries",d:"Modals, conjunctions, inference & opinions."}
+   ]},
+  {id:"bm",name:"Bahasa Melayu",full:"Bahasa Melayu",lang:"ms-MY",col:"#ec4899",grad:"linear-gradient(135deg,#db2777,#f472b6 55%,#fb923c)",desc:"KSSR Semakan Tahun 6 — Tatabahasa, Peribahasa & Pemahaman.",
+   subs:[
+     {id:"bm1",c:"Topik 1",t:"Golongan Kata",d:"Kata nama, ganti nama, kerja, adjektif & sendi."},
+     {id:"bm2",c:"Topik 2",t:"Imbuhan, Majmuk & Kata Ganda",d:"Imbuhan meN-, kata majmuk mantap & ganda."},
+     {id:"bm3",c:"Topik 3",t:"Ayat Aktif, Pasif & Sintaksis",d:"Pasif diri 1/2/3, cakap ajuk/pindah & gramatis."},
+     {id:"bm4",c:"Topik 4–5",t:"Peribahasa & Pemahaman KBAT",d:"Simpulan bahasa, peribahasa & nilai murni."}
+   ]},
+  {id:"pi",name:"Pendidikan Islam",full:"Pendidikan Islam",lang:"ms-MY",col:"#10b981",grad:"linear-gradient(135deg,#059669,#10b981 55%,#14b8a6)",desc:"Al-Quran, Tajwid, Hadis, Akidah, Ibadah, Sirah, Adab & Jawi.",
+   subs:[
+     {id:"pi1",c:"Bidang 1",t:"Al-Quran & Tajwid (Mad)",d:"Surah as-Syarh, ad-Dhuha, al-Ma'un & hukum Mad."},
+     {id:"pi2",c:"Bidang 2",t:"Hadis: Larangan Rasuah",d:"Amanah, integriti & kesan buruk rasuah."},
+     {id:"pi3",c:"Bidang 3",t:"Akidah: Al-Hadi, Al-'Adl & Qada'",d:"Asmaul Husna serta iman Qada' dan Qadar."},
+     {id:"pi4",c:"Bidang 4",t:"Ibadah: Hukum & Solat Sakit",d:"5 hukum taklifi & rukhsah solat ketika sakit."},
+     {id:"pi5",c:"Bidang 5–6",t:"Sirah Madinah, Adab & Jawi",d:"Hijrah, Piagam Madinah, adab ziarah & Khat Riqa'ah."}
+   ]},
+  {id:"mt",name:"Matematik",full:"Matematik",lang:"ms-MY",col:"#f59e0b",grad:"linear-gradient(135deg,#d97706,#f59e0b 55%,#f43f5e)",desc:"Lengkap 8 Unit KSSR Tahun 6 dengan rajah SVG & langkah pengiraan.",
+   subs:[
+     {id:"mt1",c:"Unit 1",t:"Nombor Bulat & Operasi Asas",d:"Pecahan/perpuluhan juta & nombor perdana."},
+     {id:"mt2",c:"Unit 2",t:"Pecahan, Perpuluhan & Peratus",d:"Operasi bergabung & peratus lebih 100%."},
+     {id:"mt3",c:"Unit 3",t:"Wang & Celik Kewangan",d:"Untung, diskaun, harga bayar & cukai."},
+     {id:"mt4",c:"Unit 4",t:"Masa & Waktu (Zon Masa)",d:"Sistem 24 jam, tempoh & perbezaan zon masa."},
+     {id:"mt5",c:"Unit 5",t:"Ukuran & Sukatan",d:"Panjang, jisim, isi padu & tukar unit."},
+     {id:"mt6",c:"Unit 6",t:"Ruang (Poligon & Sudut)",d:"Poligon sekata, sudut, perimeter & luas."},
+     {id:"mt7",c:"Unit 7",t:"Koordinat, Nisbah & Kadaran",d:"Jarak x/y, nisbah kuantiti & masalah."},
+     {id:"mt8",c:"Unit 8",t:"Data & Kebolehjadian",d:"Min, julat, carta pai & kebarangkalian."}
+   ]},
+  {id:"sn",name:"Sains",full:"Sains",lang:"ms-MY",col:"#8b5cf6",grad:"linear-gradient(135deg,#6d28d9,#8b5cf6 55%,#ec4899)",desc:"Merangkumi Unit 1 hingga Unit 13 dengan pengiraan kelajuan & rajah.",
+   subs:[
+     {id:"sn1",c:"Unit 1–2",t:"Saintifik & Sistem Manusia",d:"Pemboleh ubah, pembiakan & sistem saraf."},
+     {id:"sn2",c:"Unit 3–4",t:"Mikroorganisma & Interaksi",d:"Jenis mikrob, faktor tumbuh & simbiosis."},
+     {id:"sn3",c:"Unit 5–7",t:"Pemuliharaan, Daya & Kelajuan",d:"Haiwan terancam, geseran & rumus J=K×M."},
+     {id:"sn4",c:"Unit 8–9",t:"Pengawetan & Bahan Buangan",d:"Kaedah pengawetan & sisa terbiodegradasi."},
+     {id:"sn5",c:"Unit 10–13",t:"Gerhana, Galaksi & Teknologi",d:"Gerhana Bulan/Matahari, Bima Sakti & stabil."}
+   ]},
+  {id:"sj",name:"Sejarah",full:"Sejarah",lang:"ms-MY",col:"#ef4444",grad:"linear-gradient(135deg,#b91c1c,#ef4444 55%,#f59e0b)",desc:"Merangkumi semua 10 Unit Tema Kemakmuran Negara Kita.",
+   subs:[
+     {id:"sj1",c:"Unit 1–2",t:"Pembentukan Malaysia & Negeri",d:"16 Sept 1963, ibu negeri, bandar diraja & ketua."},
+     {id:"sj2",c:"Unit 3",t:"Rukun Negara",d:"5 prinsip, cita-cita & perpaduan rakyat."},
+     {id:"sj3",c:"Unit 4–6",t:"Kaum, Agama & Perayaan",d:"Kepelbagaian kaum, rumah ibadat & sambutan."},
+     {id:"sj4",c:"Unit 7–10",t:"Pemimpin, Ekonomi, Sukan & Dunia",d:"Perdana Menteri, ekonomi, atlet & ASEAN/PBB."}
+   ]}
+];
+
+/* ── 4. SVG EMBLEMS & QUESTION VISUALS ── */
+function subIco(id,sz=44){
+  const a=`width="${sz}" height="${sz}" viewBox="0 0 64 64" fill="none"`;
+  return ({
+    en:`<svg ${a}><rect x="8" y="12" width="48" height="36" rx="10" fill="rgba(255,255,255,.3)"/><path d="M18 24h28M18 32h18" stroke="#fff" stroke-width="4" stroke-linecap="round"/><text x="39" y="42" fill="#fde047" font-size="16" font-weight="800" font-family="sans-serif">EN</text></svg>`,
+    bm:`<svg ${a}><path d="M12 16c10-4 20 0 20 0v32s-10-4-20 0V16z" fill="#fff"/><path d="M52 16c-10-4-20 0-20 0v32s10-4 20 0V16z" fill="rgba(255,255,255,.65)"/><path d="M40 10l8 8-14 14-8-2 2-8z" fill="#fde047"/></svg>`,
+    pi:`<svg ${a}><path d="M36 12a20 20 0 1 0 14 34 15 15 0 1 1-14-34z" fill="#fde047"/><polygon points="44,18 46,23 51,23 47,26 48,31 44,28 40,31 41,26 37,23 42,23" fill="#fff"/></svg>`,
+    mt:`<svg ${a}><rect x="10" y="10" width="20" height="20" rx="6" fill="#fff"/><rect x="34" y="10" width="20" height="20" rx="6" fill="rgba(255,255,255,.45)"/><rect x="10" y="34" width="20" height="20" rx="6" fill="rgba(255,255,255,.45)"/><rect x="34" y="34" width="20" height="20" rx="6" fill="#fde047"/><path d="M15 20h10M20 15v10M39 20h10M15 44h10M39 41h10M39 47h10" stroke="#0f172a" stroke-width="3" stroke-linecap="round"/></svg>`,
+    sn:`<svg ${a}><ellipse cx="32" cy="32" rx="22" ry="9" stroke="#fde047" stroke-width="3.5" transform="rotate(30 32 32)"/><ellipse cx="32" cy="32" rx="22" ry="9" stroke="#fff" stroke-width="3.5" transform="rotate(-30 32 32)"/><circle cx="32" cy="32" r="7" fill="#38bdf8"/></svg>`,
+    sj:`<svg ${a}><rect x="10" y="14" width="44" height="36" rx="6" fill="rgba(255,255,255,.25)" stroke="#fff" stroke-width="3"/><path d="M10 24h44M10 34h44" stroke="#fde047" stroke-width="4"/><rect x="10" y="14" width="22" height="20" fill="#1d4ed8"/><circle cx="21" cy="24" r="5.5" fill="#fde047"/></svg>`
+  })[id]||"";
+}
+function avSvg(i=0){
+  const p=[["#0ea5e9","#6366f1","#fde047"],["#a855f7","#ec4899","#fef08a"],["#10b981","#06b6d4","#fde047"],["#f97316","#ef4444","#fef08a"]][i%4];
+  return `<svg viewBox="0 0 120 120" width="94" height="94"><defs><linearGradient id="ag" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="${p[0]}"/><stop offset="100%" stop-color="${p[1]}"/></linearGradient></defs><rect width="120" height="120" fill="url(#ag)"/><circle cx="60" cy="56" r="24" fill="#fde68a"/><path d="M35 52c2-20 16-26 25-26s23 6 25 26c-8-8-17-10-25-10s-17 2-25 10z" fill="#1e293b"/><path d="M24 114c4-22 20-32 36-32s32 10 36 32z" fill="#fff"/><path d="M48 83l12 18 12-18" fill="${p[0]}"/><circle cx="51" cy="56" r="3.2" fill="#0f172a"/><circle cx="69" cy="56" r="3.2" fill="#0f172a"/><path d="M51 66q9 8 18 0" stroke="#b45309" stroke-width="2.8" fill="none" stroke-linecap="round"/><polygon points="60,12 92,24 60,35 28,24" fill="#0f172a" stroke="${p[2]}" stroke-width="2"/><path d="M88 26v14" stroke="${p[2]}" stroke-width="2.5"/><circle cx="88" cy="41" r="3" fill="${p[2]}"/></svg>`;
+}
+function drawVis(v){
+  if(!v) v={ty:"b",em:"✨",col:"#38bdf8",ti:"Info",su:"Tahun 6"};
+  if(v.ty==="rect") return `<svg viewBox="0 0 360 168" width="360" height="168"><rect x="85" y="34" width="190" height="94" rx="8" fill="rgba(56,189,248,.26)" stroke="#38bdf8" stroke-width="4"/><text x="180" y="24" text-anchor="middle" fill="currentColor" font-size="16" font-weight="800">${esc(v.a)}</text><text x="290" y="86" fill="currentColor" font-size="16" font-weight="800">${esc(v.b)}</text><text x="180" y="88" text-anchor="middle" fill="#fde047" font-size="17" font-weight="800">${esc(v.m)}</text><text x="180" y="152" text-anchor="middle" fill="#94a3b8" font-size="12" font-weight="700">${esc(v.l)}</text></svg>`;
+  if(v.ty==="poly"){const n=v.n||5,pts=[];for(let i=0;i<n;i++){const a=Math.PI*2*i/n-Math.PI/2;pts.push(`${(180+58*Math.cos(a)).toFixed(1)},${(82+58*Math.sin(a)).toFixed(1)}`);}return `<svg viewBox="0 0 360 168" width="360" height="168"><polygon points="${pts.join(" ")}" fill="rgba(245,158,11,.28)" stroke="#facc15" stroke-width="4"/><text x="180" y="88" text-anchor="middle" fill="#fff" font-size="15" font-weight="800">${n} sisi</text><text x="180" y="158" text-anchor="middle" fill="currentColor" font-size="13" font-weight="700">${esc(v.l)}</text></svg>`;}
+  if(v.ty==="tri") return `<svg viewBox="0 0 360 168" width="360" height="168"><polygon points="85,130 275,130 175,28" fill="rgba(236,72,153,.26)" stroke="#f472b6" stroke-width="4"/><line x1="175" y1="28" x2="175" y2="130" stroke="#fde047" stroke-width="2.5" stroke-dasharray="6,4"/><text x="180" y="152" text-anchor="middle" fill="currentColor" font-size="14" font-weight="800">${esc(v.b)}</text><text x="186" y="84" fill="#fde047" font-size="14" font-weight="800">${esc(v.h)}</text></svg>`;
+  if(v.ty==="frac"){const d=Math.max(2,v.d||5),n=Math.min(d,v.n||1),w=Math.min(260,d*34),x0=(360-w)/2;let s="";for(let i=0;i<d;i++)s+=`<rect x="${x0+i*w/d}" y="52" width="${w/d}" height="54" fill="${i<n?"#38bdf8":"rgba(255,255,255,.12)"}" stroke="#fff" stroke-width="2"/>`;return `<svg viewBox="0 0 360 162" width="360" height="162">${s}<text x="180" y="36" text-anchor="middle" fill="#fde047" font-size="18" font-weight="800">${esc(v.l)}</text><text x="180" y="136" text-anchor="middle" fill="currentColor" font-size="13" font-weight="700">${esc(v.s||"")}</text></svg>`;}
+  if(v.ty==="clk"){const h=(v.h??9)%12,m=v.m??0,ma=m*6-90,ha=((h+m/60)*30)-90;return `<svg viewBox="0 0 360 164" width="360" height="164"><circle cx="110" cy="82" r="54" fill="rgba(14,165,233,.2)" stroke="#38bdf8" stroke-width="5"/><line x1="110" y1="82" x2="${(110+28*Math.cos(ha*Math.PI/180)).toFixed(1)}" y2="${(82+28*Math.sin(ha*Math.PI/180)).toFixed(1)}" stroke="#facc15" stroke-width="5" stroke-linecap="round"/><line x1="110" y1="82" x2="${(110+42*Math.cos(ma*Math.PI/180)).toFixed(1)}" y2="${(82+42*Math.sin(ma*Math.PI/180)).toFixed(1)}" stroke="#fff" stroke-width="3" stroke-linecap="round"/><rect x="192" y="50" width="144" height="64" rx="14" fill="rgba(255,255,255,.12)" stroke="#38bdf8" stroke-width="2"/><text x="264" y="80" text-anchor="middle" fill="#fde047" font-size="19" font-weight="800">${esc(v.l)}</text><text x="264" y="102" text-anchor="middle" fill="currentColor" font-size="12" font-weight="700">${esc(v.s||"")}</text></svg>`;}
+  if(v.ty==="bars"){const vs=v.vs||[4,7,5,9],mx=Math.max(...vs,1),cs=["#38bdf8","#f472b6","#facc15","#4ade80"];let s="";vs.forEach((val,i)=>{const bh=Math.round(val/mx*88),x=72+i*(216/vs.length),bw=(216/vs.length)-14;s+=`<rect x="${x}" y="${126-bh}" width="${bw}" height="${bh}" rx="6" fill="${cs[i%4]}"/><text x="${x+bw/2}" y="${120-bh}" text-anchor="middle" fill="currentColor" font-size="12" font-weight="800">${val}</text><text x="${x+bw/2}" y="144" text-anchor="middle" fill="currentColor" font-size="11" font-weight="700">${esc((v.lb&&v.lb[i])||`D${i+1}`)}</text>`;});return `<svg viewBox="0 0 360 162" width="360" height="162"><line x1="56" y1="126" x2="304" y2="126" stroke="currentColor" stroke-width="2.5"/>${s}<text x="180" y="20" text-anchor="middle" fill="#fde047" font-size="14" font-weight="800">${esc(v.t||"Data")}</text></svg>`;}
+  if(v.ty==="grid"){const[x1,y1]=v.p1,[x2,y2]=v.p2;let l="";for(let i=0;i<=8;i++)l+=`<line x1="${80+i*24}" y1="22" x2="${80+i*24}" y2="138" stroke="rgba(255,255,255,.16)"/>`;for(let j=0;j<=6;j++)l+=`<line x1="80" y1="${138-j*19.3}" x2="272" y2="${138-j*19.3}" stroke="rgba(255,255,255,.16)"/>`;const a=80+x1*24,b=138-y1*19.3,c=80+x2*24,d=138-y2*19.3;return `<svg viewBox="0 0 360 164" width="360" height="164">${l}<line x1="${a}" y1="${b}" x2="${c}" y2="${d}" stroke="#fde047" stroke-width="3" stroke-dasharray="5,4"/><circle cx="${a}" cy="${b}" r="6" fill="#4ade80"/><text x="${a-6}" y="${b-8}" fill="#4ade80" font-size="11" font-weight="800">A(${x1},${y1})</text><circle cx="${c}" cy="${d}" r="6" fill="#f472b6"/><text x="${c-6}" y="${d-8}" fill="#f472b6" font-size="11" font-weight="800">B(${x2},${y2})</text><text x="180" y="158" text-anchor="middle" fill="currentColor" font-size="12" font-weight="700">${esc(v.l)}</text></svg>`;}
+  if(v.ty==="spd") return `<svg viewBox="0 0 360 160" width="360" height="160"><polygon points="180,20 106,128 254,128" fill="rgba(139,92,246,.28)" stroke="#a855f7" stroke-width="4"/><line x1="141" y1="80" x2="219" y2="80" stroke="#fff" stroke-width="3"/><line x1="180" y1="80" x2="180" y2="128" stroke="#fff" stroke-width="3"/><text x="180" y="68" text-anchor="middle" fill="#fde047" font-size="19" font-weight="900">J</text><text x="152" y="114" text-anchor="middle" fill="#38bdf8" font-size="18" font-weight="900">K</text><text x="208" y="114" text-anchor="middle" fill="#f472b6" font-size="18" font-weight="900">M</text><text x="180" y="150" text-anchor="middle" fill="currentColor" font-size="12" font-weight="700">${esc(v.l||"J = K × M")}</text></svg>`;
+  if(v.ty==="ecl"){const sol=v.m==="solar";return `<svg viewBox="0 0 380 156" width="380" height="156"><circle cx="58" cy="78" r="32" fill="#facc15"/><text x="58" y="132" text-anchor="middle" fill="#fde047" font-size="12" font-weight="800">Matahari</text>${sol?`<circle cx="195" cy="78" r="15" fill="#94a3b8"/><text x="195" y="132" text-anchor="middle" fill="currentColor" font-size="12" font-weight="800">Bulan</text><circle cx="305" cy="78" r="26" fill="#0284c7"/><text x="305" y="132" text-anchor="middle" fill="#38bdf8" font-size="12" font-weight="800">Bumi</text>`:`<circle cx="195" cy="78" r="26" fill="#0284c7"/><text x="195" y="132" text-anchor="middle" fill="#38bdf8" font-size="12" font-weight="800">Bumi</text><circle cx="305" cy="78" r="15" fill="#94a3b8"/><text x="305" y="132" text-anchor="middle" fill="currentColor" font-size="12" font-weight="800">Bulan</text>`}</svg>`;}
+  if(v.ty==="num") return `<svg viewBox="0 0 360 148" width="360" height="148"><rect x="38" y="30" width="284" height="74" rx="18" fill="rgba(245,158,11,.22)" stroke="#fbbf24" stroke-width="3.5"/><text x="180" y="77" text-anchor="middle" fill="#fde047" font-size="25" font-weight="900">${esc(v.v)}</text><text x="180" y="128" text-anchor="middle" fill="currentColor" font-size="13" font-weight="700">${esc(v.l||"")}</text></svg>`;
+  const col=v.col||"#38bdf8";
+  return `<svg viewBox="0 0 400 150" width="400" height="150"><rect x="18" y="14" width="364" height="122" rx="22" fill="rgba(255,255,255,.08)" stroke="${col}" stroke-width="3"/><circle cx="78" cy="75" r="36" fill="${col}" opacity=".28"/><text x="78" y="89" text-anchor="middle" font-size="38">${esc(v.em||"✨")}</text><text x="246" y="68" text-anchor="middle" fill="#fde047" font-size="18" font-weight="900">${esc(v.ti||"Cabaran")}</text><text x="246" y="94" text-anchor="middle" fill="currentColor" font-size="13" font-weight="700">${esc(v.su||"KSSR Tahun 6")}</text></svg>`;
+}
+
+/* ── 5. QUESTION BANKS & GENERATORS (30 × 50 = 1,500) ── */
+const QCACHE=new Map();
+function fromPairs(lv,arr,ntFn,vs){return arr.map(p=>mq(lv,p[0],p[1],p[2],p[3]||ntFn(p),vs));}
+
+function getQs(id){
+  if(QCACHE.has(id)) return QCACHE.get(id);
+  const L=[];
+  if(id==="mt1"){
+    const fr=[[1,2,5e5],[1,4,25e4],[3,4,75e4],[1,5,2e5],[2,5,4e5],[3,5,6e5],[4,5,8e5],[1,10,1e5],[7,10,7e5]];
+    fr.forEach((f,i)=>{const w=(i%4)+1,a=w*1e6+f[2];L.push(mq("med",`Tukarkan ${w} ${f[0]}/${f[1]} juta kepada nombor bulat.`,fmt(a),fmt(a+50000),`1 juta = 1 000 000. ${f[0]}/${f[1]} juta = ${fmt(f[2])}. Jumlah = ${fmt(w*1e6)} + ${fmt(f[2])} = ${fmt(a)}.`,{ty:"num",v:`${w} ${f[0]}/${f[1]} juta`,l:"Pecahan Juta → Bulat"}));});
+    for(let i=0;i<9;i++){const d=Number((1.25+i*0.35).toFixed(2)),a=Math.round(d*1e6);L.push(mq("med",`Nyatakan ${d} juta dalam nombor bulat.`,fmt(a),fmt(a/10),`Darab dengan 1 000 000: ${d} × 1 000 000 = ${fmt(a)}.`,{ty:"num",v:`${d} juta`,l:"Perpuluhan Juta × 1 000 000"}));}
+    [[11,12],[13,15],[17,21],[19,25],[23,27],[29,33],[31,39]].forEach(x=>L.push(mq("med",`Antara berikut, yang manakah nombor perdana?`,x[0],x[1],`Nombor perdana hanya boleh dibahagi tepat dengan 1 dan dirinya sendiri (${x[0]}). ${x[1]} ialah nombor gubahan.`,{ty:"num",v:`${x[0]} | ${x[1]}`,l:"Nombor Perdana"})));
+    for(let i=0;i<13;i++){const a=2+(i%5),b=150000+i*25000,c=100000+(i%4)*50000,ans=a*1e6+b-c;L.push(mq("high",`Kilang ada ${a} juta botol, tambah ${fmt(b)}, edar ${fmt(c)}. Berapakah baki?`,fmt(ans),fmt(ans+1e5),`${fmt(a*1e6)} + ${fmt(b)} − ${fmt(c)} = ${fmt(ans)}.`,{ty:"num",v:`${a} juta + ${fmt(b)} − ${fmt(c)}`,l:"Operasi Bergabung KBAT"}));}
+    for(let i=0;i<12;i++){const t=(i+2)*1e6+(i%3+1)*2e5,ans=t/2;L.push(mq("high",`Penduduk dua daerah berjumlah ${(t/1e6).toFixed(1)} juta. Dibahagi sama rata 2 zon. Setiap zon?`,fmt(ans),fmt(ans+50000),`${fmt(t)} ÷ 2 = ${fmt(ans)}.`,{ty:"num",v:`${(t/1e6).toFixed(1)} juta ÷ 2`,l:"Bahagi Juta KBAT"}));}
+  } else if(id==="mt2"){
+    for(let i=0;i<10;i++){const p=(i+1)*10,q=120+i*20;L.push(mq("med",`Hitung ${p}% daripada ${q}.`,p*q/100,p*q/100+10,`(${p}/100) × ${q} = ${p*q/100}.`,{ty:"frac",n:i+1,d:10,l:`${p}% × ${q}`,s:"Peratus"}));}
+    for(let i=0;i<8;i++){const d=Number((1.15+i*0.3).toFixed(2));L.push(mq("med",`Tukarkan ${d} kepada peratus.`,`${Math.round(d*100)}%`,`${Math.round(d*10)}%`,`${d} × 100% = ${Math.round(d*100)}%.`,{ty:"num",v:`${d} → ?%`,l:"Perpuluhan ke Peratus"}));}
+    [[3,4],[2,5],[3,8],[7,10],[4,5],[1,4],[5,8]].forEach((f,i)=>{const m=(i+2)*f[1];L.push(mq("med",`Cari ${f[0]}/${f[1]} daripada ${m}.`,f[0]*m/f[1],f[0]*m/f[1]+f[1],`(${m} ÷ ${f[1]}) × ${f[0]} = ${f[0]*m/f[1]}.`,{ty:"frac",n:f[0],d:f[1],l:`${f[0]}/${f[1]} × ${m}`}));});
+    for(let i=0;i<13;i++){const p=120+i*10,q=40+(i%5)*10;L.push(mq("high",`Jisim B ialah ${p}% daripada A (${q} kg). Jisim B?`,`${p*q/100} kg`,`${p*q/100-10} kg`,`(${p}/100) × ${q} = ${p*q/100} kg.`,{ty:"frac",n:10,d:10,l:`${p}% × ${q} kg`,s:"Lebih 100%"}));}
+    for(let i=0;i<12;i++){const tot=80+(i+1)*20,p=(i%4+1)*20,part=tot*p/100;L.push(mq("high",`Ada ${tot} guli. ${part} warna biru. Peratus BUKAN biru?`,`${100-p}%`,`${p}%`,`Baki = ${tot-part}. (${tot-part}/${tot})×100% = ${100-p}%.`,{ty:"bars",vs:[part,tot-part],lb:["Biru","Lain"],t:"Guli"}));}
+  } else if(id==="mt3"){
+    for(let i=0;i<13;i++){const k=50+i*15,u=15+(i%5)*5;L.push(mq("med",`Kos RM${k}, untung RM${u}. Berapakah harga jual?`,`RM${k+u}`,`RM${k-u}`,`Harga Jual = Kos + Untung = RM${k}+RM${u}=RM${k+u}.`,{ty:"num",v:`RM${k} + RM${u}`,l:"Harga Jual"}));}
+    for(let i=0;i<12;i++){const h=100+i*20,d=(i%4+1)*10;L.push(mq("med",`Beg RM${h} diskaun ${d}%. Berapakah potongan harga?`,`RM${h*d/100}`,`RM${h-h*d/100}`,`Potongan = ${d}% × RM${h} = RM${h*d/100}.`,{ty:"num",v:`${d}% × RM${h}`,l:"Diskaun"}));}
+    for(let i=0;i<13;i++){const h=80+i*20,d=10+(i%3)*5,byr=h-h*d/100;L.push(mq("high",`Kasut RM${h}, diskaun ${d}%. Harga perlu dibayar?`,`RM${byr.toFixed(2)}`,`RM${(h*d/100).toFixed(2)}`,`Bayar = RM${h} − RM${(h*d/100).toFixed(2)} = RM${byr.toFixed(2)}.`,{ty:"num",v:`RM${h} (−${d}%)`,l:"Harga Selepas Diskaun"}));}
+    for(let i=0;i<12;i++){const b=100+(i+1)*25,tx=b*0.06;L.push(mq("high",`Bil restoran RM${b} + cukai 6%. Jumlah bil?`,`RM${(b+tx).toFixed(2)}`,`RM${tx.toFixed(2)}`,`Cukai = RM${tx.toFixed(2)}. Jumlah = RM${(b+tx).toFixed(2)}.`,{ty:"num",v:`RM${b} + 6%`,l:"Cukai Perkhidmatan"}));}
+  } else if(id==="mt4"){
+    for(let i=0;i<13;i++){const h=(i%11)+1,m=[0,15,30,45][i%4],ms=String(m).padStart(2,"0");L.push(mq("med",`Tukarkan ${h}:${ms} p.m. ke sistem 24 jam.`,`Jam ${String(h+12).padStart(2,"0")}${ms}`,`Jam ${String(h).padStart(2,"0")}${ms}`,`Waktu p.m. tambah 12: ${h}+12 = ${h+12}.`,{ty:"clk",h,m,l:`${h}:${ms} p.m.`,s:"→ 24 jam"}));}
+    for(let i=0;i<12;i++){const h=13+(i%10),m=[0,15,30,45][i%4],ms=String(m).padStart(2,"0");L.push(mq("med",`Jam ${h}${ms} bersamaan berapa dalam sistem 12 jam?`,`${h-12}:${ms} p.m.`,`${h-12}:${ms} a.m.`,`Tolak 12: ${h}−12 = ${h-12} p.m.`,{ty:"clk",h:h-12,m,l:`Jam ${h}${ms}`,s:"→ 12 jam"}));}
+    const z=[["London",-8,"lewat"],["Tokyo",1,"awal"],["Sydney",2,"awal"],["Dubai",-4,"lewat"],["Seoul",1,"awal"]];
+    for(let i=0;i<13;i++){const Z=z[i%5],kl=10+(i%10),tg=(kl+Z[1]+24)%24,mm=(i%2)*30,ms=String(mm).padStart(2,"0");L.push(mq("high",`KL Jam ${String(kl).padStart(2,"0")}${ms}. ${Z[0]} ${Math.abs(Z[1])} jam ${Z[2]} dari KL. Waktu ${Z[0]}?`,`Jam ${String(tg).padStart(2,"0")}${ms}`,`Jam ${String((kl-Z[1]+24)%24).padStart(2,"0")}${ms}`,`${kl} ${Z[1]>=0?"+":"−"} ${Math.abs(Z[1])} = Jam ${String(tg).padStart(2,"0")}${ms}.`,{ty:"clk",h:kl%12,m:mm,l:`KL → ${Z[0]}`,s:`Beza ${Z[1]}j`}));}
+    for(let i=0;i<12;i++){const sh=7+(i%6),dh=2+(i%4),dm=15+(i%3)*15;L.push(mq("high",`Bertolak Jam ${String(sh).padStart(2,"0")}00, tempoh ${dh} jam ${dm} minit. Tiba?`,`Jam ${String(sh+dh).padStart(2,"0")}${dm}`,`Jam ${String(sh+dh+1).padStart(2,"0")}${dm}`,`Mula + Tempoh = Jam ${String(sh+dh).padStart(2,"0")}${dm}.`,{ty:"clk",h:sh%12,m:0,l:`+${dh}j ${dm}m`,s:"Waktu Tiba"}));}
+  } else if(id==="mt5"){
+    for(let i=0;i<9;i++){const k=Number((1.2+i*0.4).toFixed(2));L.push(mq("med",`Tukarkan ${k} km kepada meter.`,`${Math.round(k*1000)} m`,`${Math.round(k*100)} m`,`1 km = 1 000 m. ${k} × 1 000 = ${Math.round(k*1000)} m.`,{ty:"num",v:`${k} km`,l:"× 1 000"}));}
+    for(let i=0;i<8;i++){const k=Number((0.8+i*0.35).toFixed(2));L.push(mq("med",`Tukarkan ${k} kg kepada gram.`,`${Math.round(k*1000)} g`,`${Math.round(k*100)} g`,`1 kg = 1 000 g. ${k} × 1 000 = ${Math.round(k*1000)} g.`,{ty:"num",v:`${k} kg`,l:"× 1 000"}));}
+    for(let i=0;i<8;i++){const k=Number((1.5+i*0.25).toFixed(2));L.push(mq("med",`Tukarkan ${k} L kepada mL.`,`${Math.round(k*1000)} mL`,`${Math.round(k*100)} mL`,`1 L = 1 000 mL. ${k} × 1 000 = ${Math.round(k*1000)} mL.`,{ty:"num",v:`${k} L`,l:"× 1 000"}));}
+    for(let i=0;i<13;i++){const n=4+(i%4),ml=350+i*25;L.push(mq("high",`${n} botol berisi ${ml} mL setiap satu. Jumlah dalam liter?`,`${(n*ml/1000).toFixed(2)} L`,`${(n*ml/100).toFixed(2)} L`,`${n} × ${ml} = ${n*ml} mL ÷ 1 000 = ${(n*ml/1000).toFixed(2)} L.`,{ty:"num",v:`${n} × ${ml} mL`,l:"Ke Liter"}));}
+    for(let i=0;i<12;i++){const tk=12+i*3,dm=4500+(i%3)*500;L.push(mq("high",`Jarak ${tk} km, sudah lari ${dm} m. Baki dalam km?`,`${(tk-dm/1000).toFixed(1)} km`,`${(tk+dm/1000).toFixed(1)} km`,`${dm} m = ${(dm/1000).toFixed(1)} km. Baki = ${tk}−${(dm/1000).toFixed(1)} = ${(tk-dm/1000).toFixed(1)} km.`,{ty:"num",v:`${tk} km − ${dm} m`,l:"Beza Unit"}));}
+  } else if(id==="mt6"){
+    const ps=[[3,"Segi tiga sama sisi",60],[4,"Segi empat sama",90],[5,"Pentagon sekata",108],[6,"Heksagon sekata",120],[8,"Oktagon sekata",135]];
+    ps.forEach(p=>L.push(mq("med",`Sudut pedalaman bagi satu ${p[1]} ialah...`,`${p[2]}°`,`${p[2]+12}°`,`Formula: [(n−2)×180°] ÷ n = ${p[2]}°.`,{ty:"poly",n:p[0],l:p[1]})));
+    ps.forEach(p=>L.push(mq("med",`Berapa sisi sama panjang pada ${p[1]}?`,`${p[0]} sisi`,`${p[0]+1} sisi`,`${p[1]} ada ${p[0]} sisi sama panjang.`,{ty:"poly",n:p[0],l:p[1]})));
+    for(let i=0;i<15;i++){const w=6+(i%8),h=4+((i*2)%6);if(i%2===0)L.push(mq("med",`Perimeter segi empat tepat ${w} cm × ${h} cm?`,`${2*(w+h)} cm`,`${w*h} cm`,`2 × (${w}+${h}) = ${2*(w+h)} cm.`,{ty:"rect",a:`${w} cm`,b:`${h} cm`,m:"Perimeter?",l:"Segi Empat Tepat"}));else L.push(mq("med",`Luas segi empat tepat ${w} cm × ${h} cm?`,`${w*h} cm²`,`${2*(w+h)} cm²`,`${w} × ${h} = ${w*h} cm².`,{ty:"rect",a:`${w} cm`,b:`${h} cm`,m:"Luas?",l:"Segi Empat Tepat"}));}
+    for(let i=0;i<13;i++){const b=8+(i%7)*2,h=5+(i%5)*2;L.push(mq("high",`Luas segi tiga tapak ${b} cm, tinggi ${h} cm?`,`${b*h/2} cm²`,`${b*h} cm²`,`½ × ${b} × ${h} = ${b*h/2} cm².`,{ty:"tri",b:`Tapak ${b} cm`,h:`Tinggi ${h} cm`}));}
+    for(let i=0;i<12;i++){const s=4+i,p=ps[i%5],pr=s*p[0];L.push(mq("high",`Perimeter ${p[1]} ialah ${pr} cm. Panjang 1 sisi?`,`${s} cm`,`${s+2} cm`,`${pr} ÷ ${p[0]} = ${s} cm.`,{ty:"poly",n:p[0],l:`Perimeter ${pr} cm`}));}
+  } else if(id==="mt7"){
+    for(let i=0;i<25;i++){const x1=1+(i%3),y1=1+(i%2),x2=x1+2+(i%4),y2=y1+1+((i+1)%4);if(i<13)L.push(mq("med",`Jarak mengufuk (x) dari A(${x1},${y1}) ke B(${x2},${y2})?`,`${x2-x1} unit`,`${y2-y1} unit`,`x₂ − x₁ = ${x2} − ${x1} = ${x2-x1} unit.`,{ty:"grid",p1:[x1,y1],p2:[x2,y2],l:"Jarak Mengufuk"}));else L.push(mq("med",`Jarak mencancang (y) dari A(${x1},${y1}) ke B(${x2},${y2})?`,`${y2-y1} unit`,`${x2-x1} unit`,`y₂ − y₁ = ${y2} − ${y1} = ${y2-y1} unit.`,{ty:"grid",p1:[x1,y1],p2:[x2,y2],l:"Jarak Mencancang"}));}
+    for(let i=0;i<25;i++){const a=2+(i%4),b=3+((i+1)%4),m=3+(i%5),t=(a+b)*m;if(i<13)L.push(mq("high",`Nisbah merah:biru = ${a}:${b}. Jumlah ${t} biji. Bilangan merah?`,`${a*m} biji`,`${b*m} biji`,`1 bhg = ${t}÷(${a}+${b}) = ${m}. Merah = ${a}×${m} = ${a*m}.`,{ty:"bars",vs:[a*m,b*m],lb:["Merah","Biru"],t:`Nisbah ${a}:${b}`}));else L.push(mq("high",`Nisbah harga A:B = ${a}:${b}. Harga A = RM${a*m}. Harga B?`,`RM${b*m}`,`RM${a*m+b}`,`1 bhg = RM${m}. Harga B = ${b}×RM${m} = RM${b*m}.`,{ty:"num",v:`${a}:${b} (A=RM${a*m})`,l:"Kadaran"}));}
+  } else if(id==="mt8"){
+    for(let i=0;i<13;i++){const b=4+(i%6),vs=[b,b+2,b+4,b+6];L.push(mq("med",`Cari MIN bagi data: ${vs.join(", ")}.`,b+3,b+5,`Jumlah = ${vs.reduce((s,x)=>s+x,0)}. Min = ÷ 4 = ${b+3}.`,{ty:"bars",vs,t:"Cari Min"}));}
+    const pr=[["Matahari terbit di timur","Pasti","Mustahil"],["Air membeku pada 100°C","Mustahil","Pasti"],["Dadu 6 muka dapat nombor genap","Sama kemungkinan","Pasti"],["Hujan turun pada Disember di Malaysia","Besar kemungkinan","Mustahil"],["Dadu 6 muka dapat nombor 8","Mustahil","Kecil kemungkinan"],["1 guli kuning dalam 10 guli","Kecil kemungkinan","Besar kemungkinan"],["Cabut kepala pada lambung syiling","Sama kemungkinan","Pasti"],["Februari ada 30 hari","Mustahil","Kecil kemungkinan"],["Esok selepas Isnin ialah Selasa","Pasti","Sama kemungkinan"],["8 guli biru dari 10 guli","Besar kemungkinan","Kecil kemungkinan"],["Kotak semua merah, cabut merah","Pasti","Sama kemungkinan"],["1 tiket dari 100 tiket menang","Kecil kemungkinan","Besar kemungkinan"]];
+    pr.forEach(p=>L.push(mq("med",`Kebolehjadian: "${p[0]}"`,p[1],p[2],`Mengikut peluang kejadian, jawapannya ialah "${p[1]}".`,{ty:"b",em:"🎲",col:"#f59e0b",ti:"Kebolehjadian",su:"Unit 8"})));
+    for(let i=0;i<13;i++){const vs=[5+i,9+i,12+i,20+i];L.push(mq("high",`Cari JULAT bagi skor: ${vs.join(", ")}.`,15,18,`Julat = Tertinggi − Terendah = ${vs[3]} − ${vs[0]} = 15.`,{ty:"bars",vs,t:"Julat Data"}));}
+    for(let i=0;i<12;i++){const pct=20+(i%4)*10,tot=100+i*50;L.push(mq("high",`Carta pai mewakili ${tot} murid. Sektor Sains ${pct}%. Bilangan murid?`,`${tot*pct/100} murid`,`${tot*pct/100+15} murid`,`(${pct}/100) × ${tot} = ${tot*pct/100} murid.`,{ty:"frac",n:pct/10,d:10,l:`${pct}% × ${tot}`,s:"Carta Pai"}));}
+  } else if(id==="en1"){
+    const m=[["Raihan was ____ when the alarm rang.","studying","studied"],["They ____ playing when it rained.","were","was"],["Amina ____ cooking dinner at 7 p.m.","was","were"],["The pupils ____ running outside.","were","was"],["My brother ____ riding his bike.","was","were"],["We ____ watching a film.","were","was"],["The cat ____ sleeping on the sofa.","was","were"],["The nurses ____ helping patients.","were","was"],["I ____ brushing my teeth.","was","were"],["The boys ____ drawing posters.","were","was"],["She ____ calling 999.","was","were"],["People used to ____ by oil lamps.","read","readed"],["Families used to ____ letters.","write","wrote"],["Kids used to ____ spinning tops.","play","played"],["He used to ____ a steam train.","ride","rode"],["They used to ____ water from wells.","draw","drew"],["Grandpa used to ____ wooden clogs.","wear","wore"],["We used to ____ outdoors daily.","cycle","cycled"],["Villagers used to ____ over firewood.","cook","cooked"],["She used to ____ a rotary phone.","use","used"],["People used to ____ to vinyl records.","listen","listened"],["Men used to ____ wooden boats.","sail","sailed"],["Bakers used to ____ clay ovens.","use","used"],["She used to ____ oil lanterns.","carry","carried"],["Boys used to ____ marbles outside.","play","played"]];
+    L.push(...fromPairs("med",m,()=>`Use was/were + -ing for Past Continuous and base verb after "used to".`,{ty:"b",em:"🚨",col:"#0ea5e9",ti:"Unit 1–2: English",su:"Past Continuous & used to"}));
+    const h=[["While we ____ sleeping, thunder boomed.","were","was"],["Grandma ____ use to own a tablet.","didn't","didn't used"],["Choose the correct question:","Did you use to play chess?","Did you used to play chess?"],["In an emergency in Malaysia, dial...","999","123"],["Interrupting action: 'I was walking ____ I tripped.'","when","while"],["Which shows formal news style?","Firefighters Rescue Family From Blaze","OMG Huge Fire Saved!!"],["What does 'century' mean?","100 years","10 years"],["If clothes catch fire: 'Stop, drop ____ roll.'","and","but"],["Past contrast: 'People used to write letters; now they ____ emails.'","send","sent"],["Which item is essential during a flood?","Torchlight and clean water","Heavy desktop PC"],["Correct past tense: 'The lifeguard ____ the child.'","rescued","rescuing"],["What does 'vintage' describe?","Good quality item from long ago","Brand new gadget tomorrow"],["Correct preposition: 'Born ____ 1958.'","in","at"],["Right noun form: 'Her quick ____ saved them.'","action","acting"],["During lightning outdoors, you should...","enter a solid building","stand under a tall tree"],["First step for a minor hot-water burn?","Cool under running water","Rub butter on it"],["Which sentence is grammatically accurate?","He used to walk to school.","He use to walked to school."],["Two long simultaneous actions use...","while","when"],["Pick the synonym of 'ancient':","very old","modern"],["Safest action if you smell kitchen smoke?","Alert an adult and evacuate","Hide in a cupboard"],["Choose the right pronoun: 'The paramedics carried ____ kit.'","their","there"],["Negative past habit: 'She ____ use to swim.'","didn't","doesn't"],["Best connector: 'The sirens wailed, ____ cars pulled over.'","so","because"],["Why keep fire exits unlocked?","For quick escape in danger","To keep air out"],["Correct verb: 'While he ____ running, he fell.'","was","were"]];
+    L.push(...fromPairs("high",h,()=>`Check sentence clues: "didn't use to", "while + was/were -ing", "when + Past Simple", and safe real-world decisions.`,{ty:"b",em:"⏳",col:"#6366f1",ti:"Past & Safety KBAT",su:"Academy Stars Y6"}));
+  } else if(id==="en2"){
+    const m=[["Raihan has ____ Penang Hill.","visited","visit"],["Amina has ____ a travel diary.","written","wrote"],["They ____ climbed Mount Kinabalu.","have","has"],["We have ____ fireflies at night.","seen","saw"],["The pilot has ____ over three oceans.","flown","flew"],["I have ____ photos of hornbills.","taken","took"],["She has ____ a science poster.","finished","finish"],["The chef has ____ laksa.","cooked","cook"],["He has ____ his personal record.","broken","broke"],["They have ____ a mural.","painted","paint"],["We have ____ in the clear sea.","swum","swam"],["Nadia has ____ astronomy.","chosen","chose"],["The vet has ____ injured birds.","helped","help"],["Zaki has ____ a wooden box.","built","build"],["I have ____ fresh pineapple.","eaten","ate"],["The scouts have ____ in tents.","slept","sleep"],["The diver has ____ coral reefs.","found","find"],["Our class ____ won the trophy.","has","have"],["She has ____ five novels.","read","readed"],["He has ____ on stage.","sung","sang"],["A doctor for animals is a...","veterinarian","plumber"],["A space traveller is an...","astronaut","baker"],["Someone who designs buildings:","architect","dentist"],["A beach rescue worker is a...","lifeguard","florist"],["Someone who studies stars:","astronomer","carpenter"]];
+    L.push(...fromPairs("med",m,()=>`Present Perfect: Subject + has/have + Past Participle (V3). Match job titles to their duties.`,{ty:"b",em:"🧭",col:"#10b981",ti:"Unit 3–4: English",su:"Present Perfect & Jobs"}));
+    const h=[["Correct time marker: '____ 2022'","since","for"],["Correct time marker: '____ five months'","for","since"],["'Have you ____ snorkelled in Sabah?'","ever","never"],["Short answer to 'Has she applied?'","Yes, she has.","Yes, she have."],["Finished past time: 'He ____ Japan last year.'","visited","has visited"],["'I have ____ tried bungee jumping!'","never","ever"],["'Have the astronauts returned ____?'","yet","since"],["Correct sentence:","She has worked here for ten years.","She have worked since ten years."],["Question word for duration: 'How ____ have you studied?'","long","much"],["Key trait for a firefighter:","courage and teamwork","impatience"],["Career protecting forests:","wildlife ranger","cashier"],["Why do explorers carry a compass?","To find direction offline","To check fever"],["A 'marine biologist' studies...","sea creatures & reefs","highway traffic"],["'Neither Adam nor Ali ____ arrived.'","has","have"],["Best synonym for 'thrilling adventure':","exciting journey","dull chore"],["Noun form of 'brave':","bravery","braved"],["Correct placement: 'We have ____ packed.'","already","yet"],["Someone writing news articles:","journalist","tailor"],["Pick the opinion (not fact):","Photography is the coolest job.","Pilots fly aircraft."],["'By noon, I had ____ my essay.'","written","wrote"],["Which needs 'an' before it?","an astronaut","an pilot"],["Choose the polite interview question:","What inspired your career?","You like job or not?"],["'They have lived here ____ January.'","since","for"],["'He has trained ____ three hours.'","for","since"],["Opposite of 'dangerous':","safe","risky"]];
+    L.push(...fromPairs("high",h,()=>`Use "since" + start point, "for" + duration, "ever" in questions, "yet" at end of negatives/questions.`,{ty:"b",em:"🧑‍🚀",col:"#06b6d4",ti:"Careers & Tense KBAT",su:"Present Perfect"}));
+  } else if(id==="en3"){
+    const m=[["Paper ____ from wood pulp.","is made","make"],["Chocolate ____ from cocoa beans.","is produced","produce"],["Glass bottles ____ in factories.","are recycled","recycle"],["Rubber gloves ____ from Malaysia.","are exported","export"],["Rice ____ in paddy fields.","is grown","grow"],["The parcel ____ yesterday.","was delivered","delivered"],["Seatbelts ____ for road safety.","are worn","wear"],["Electric cars ____ by batteries.","are powered","power"],["Solar panels ____ on rooftops.","are placed","place"],["That song ____ by a kid.","was written","wrote"],["Fresh milk ____ in the fridge.","is kept","keep"],["Bridges ____ with steel.","are built","build"],["Old tyres ____ into mats.","are turned","turn"],["Tickets ____ before boarding.","are checked","check"],["Silk ____ on looms.","is woven","weave"],["The museum ____ in 1963.","was opened","opened"],["Tea leaves ____ in highlands.","are picked","pick"],["Water ____ through pipes.","is supplied","supply"],["Helmets ____ by cyclists.","are used","use"],["Bananas ____ into boxes.","are packed","pack"],["Roads ____ by engineers.","are repaired","repair"],["The wall ____ bright blue.","was painted","painted"],["Salt ____ from seawater.","is obtained","obtain"],["Books ____ with soy ink.","are printed","print"],["Passengers ____ to arrive early.","are advised","advise"]];
+    L.push(...fromPairs("med",m,()=>`Passive Voice = is / are / was / were + Past Participle (V3). Singular → is/was, Plural → are/were.`,{ty:"b",em:"🏭",col:"#0284c7",ti:"Unit 5–6: Passive Voice",su:"be + V3"}));
+    const h=[["Passive: 'Workers pick cocoa.'","Cocoa is picked by workers.","Cocoa picked workers."],["Passive: 'Malaysia exports palm oil.'","Palm oil is exported by Malaysia.","Palm oil export Malaysia."],["Zero tailpipe emission transport:","Electric MRT train","Diesel truck"],["Which is Passive Voice?","The bridge was designed by locals.","Locals designed the bridge."],["Preposition: 'We travelled ____ ferry.'","by","at"],["Question: 'How ____ glass bottles made?'","are","is"],["First sequencer for a process:","First,","Finally,"],["Final sequencer for a process:","Finally,","Next,"],["'The jam was caused ____ rain.'","by","with"],["Advantage of public transport:","Less congestion & pollution","More traffic jams"],["'The parcels ____ sorted nightly.'","are","is"],["Passive: 'Robots assemble cars.'","Cars are assembled by robots.","Cars assembled by robots."],["Benefit of cycling to school:","Healthy & zero fuel cost","Loud exhaust"],["Meaning of 'eco-friendly':","Safe for nature","Very wasteful"],["Correct spelling:","environment","enviroment"],["'Ferry leaves ____ 8:30 a.m.'","at","in"],["Rule modal: 'Pedestrians ____ use crossings.'","must","might"],["Meaning of 'exported':","Sold to other countries","Bought from neighbours"],["Past passive: 'Bike ____ last week.'","was repaired","repaired"],["Link word: 'Both LRT ____ MRT are fast.'","and","but"],["'Cotton ____ into shirts.'","is sewn","sews"],["Plastic takes centuries to...","decompose","evaporate"],["Sign near schools warns drivers to...","slow down","speed up"],["Passive agent preposition:","by","for"],["'Glass jars ____ washed carefully.'","are","is"]];
+    L.push(...fromPairs("high",h,()=>`Convert Active→Passive by moving the object first and using be + V3 + by [doer].`,{ty:"b",em:"🚄",col:"#6366f1",ti:"Transport & Process KBAT",su:"Passive Transformation"}));
+  } else if(id==="en4"){
+    const m=[["Strong advice modal:","should","might"],["'He practised, ____ he won.'","so","because"],["'She stayed home ____ it rained.'","because","but"],["Antonym of 'ancient':","modern","old"],["Synonym of 'melody':","tune","noise"],["'The girl ____ won is my cousin.'","who","which"],["'The flute ____ Dad bought.'","which","who"],["Phrase to give opinion:","In my opinion,","In the box,"],["'If you heat ice, it ____.'","melts","melted"],["'If it rains, we ____ indoors.'","will stay","stayed"],["Group of classical musicians:","orchestra","laboratory"],["Tag: 'She sings well, ____?'","doesn't she","isn't she"],["Tag: 'They aren't late, ____?'","are they","aren't they"],["Comparative: '____ exciting than...'","more","most"],["Superlative: 'the ____ ending!'","most surprising","more surprising"],["'This guitar belongs to Sara. It is ____.'","hers","her"],["'Interested ____ music.'","in","on"],["'Good ____ solving riddles.'","at","with"],["Correct spelling:","mystery","mistery"],["Evidence in a detective story:","clue","cover"],["People watching a concert:","audience","recipe"],["Polite disagreement:","I see your point, however...","You are wrong!"],["'Neither A ____ B...'","nor","or"],["Punctuation for excitement:","! (exclamation)"," , (comma)"],["Synonym of 'vanish':","disappear","appear"]];
+    L.push(...fromPairs("med",m,()=>`Use "who" for people, "which" for things, "so" for result, "because" for reason.`,{ty:"b",em:"🎵",col:"#0ea5e9",ti:"Unit 7–10: Language",su:"Modals, Clauses & Vocab"}));
+    const h=[["'Maya locked the door and grabbed a torch.' Mood?","Suspenseful","Sleepy"],["Correct 'although' sentence:","Although tired, he finished.","Although tired, so he finished."],["'Wet umbrellas dripped at the door.' Infer:","It rained outside.","It was sunny."],["Identify the metaphor:","Time is a thief.","Time moves fast."],["Identify the simile:","Her voice was as soft as silk.","Her voice was soft silk."],["Why use 'red herrings' in mysteries?","To mislead & surprise readers","To list chapters"],["Fact (not opinion):","National Day is 31 August.","Jazz is the best music."],["Reported: 'Ali said he ____ ready.'","was","is"],["Better word than 'very big':","enormous","tiny"],["'If I study, I ____ well.'","will do","did"],["Possessive relative: 'Boy ____ bag is blue.'","whose","who"],["'By noon, the show ____.'","had started","starts"],["Positive tone word:","inspiring","dreadful"],["Turning point of a plot:","climax","title"],["Tag: 'You haven't eaten, ____?'","have you","haven't you"],["Formal email greeting:","Dear Sir / Madam,","Hey bro,"],["Contrasting linker:","On the other hand,","For example,"],["Moral of 'Boy Who Cried Wolf':","Always tell the truth.","Play tricks daily."],["'Hafiz beamed at his slip.' Infer:","He scored well.","He lost it."],["Correct exclamation order:","What a great song!","What great a song!"],["Why split essays into paragraphs?","To organise main ideas clearly","To leave blank space"],["Avoid repetition:","Aina bought a violin and plays it.","Aina bought Aina's violin and Aina plays."],["Word meaning 'calm and quiet':","peaceful","chaotic"],["'Unless you hurry, you ____ late.'","will be","were"],["Strong persuasion ending:","Therefore, let's recycle daily.","Anyway, I like blue."]];
+    L.push(...fromPairs("high",h,()=>`Look for inference clues, figurative language (simile uses as/like, metaphor says IS), and formal tone.`,{ty:"b",em:"🔍",col:"#a855f7",ti:"Reading & Opinion KBAT",su:"Inference"}));
+  } else if(id==="bm1"){
+    const m=[["'Kuala Lumpur' ialah Kata Nama...","Khas","Am"],["'perpustakaan' ialah Kata Nama...","Am","Khas"],["'Beta' digunakan oleh...","Raja / Sultan","Murid"],["'Baginda' ialah Ganti Nama Diri...","Ketiga (diraja)","Pertama"],["'Kami' merujuk...","Penutur tanpa pendengar","Semua bersama"],["'Kita' merujuk...","Penutur dan pendengar","Penutur sahaja"],["'Membaca' dalam 'Raihan membaca buku' ialah KK...","Transitif","Tak Transitif"],["'Tidur' dalam 'Adik tidur' ialah KK...","Tak Transitif","Transitif"],["'Harum' ialah Kata Adjektif...","Bau","Rasa"],["'Segi tiga' ialah Kata Adjektif...","Bentuk","Ukuran"],["'di' digunakan untuk...","Tempat","Masa"],["'pada' digunakan untuk...","Masa / manusia / haiwan","Tempat arah"],["'dari' digunakan untuk...","Arah, tempat & masa (ATM)","Asal bahan"],["'daripada' digunakan untuk...","Asal bahan, banding & orang","Tempat"],["'Setiap' ialah kata bilangan...","Pisahan","Tentu"],["'Beribu-ribu' ialah kata bilangan...","Tak tentu","Pecahan"],["'Wah' menyatakan rasa...","Kagum","Sakit"],["'Aduh' menyatakan rasa...","Sakit","Hairan"],["Penjodoh bilangan bagi keris:","bilah","batang"],["Penjodoh bilangan bagi surat:","pucuk","keping"],["Penjodoh bilangan bagi kalung mutiara:","untai","ulas"],["Penjodoh bilangan bagi durian:","ulas","biji"],["Kata hubung 'kerana' menyatakan...","Sebab","Pertentangan"],["Kata hubung 'tetapi' menyatakan...","Pertentangan","Masa"],["Kata bantu 'sudah' menunjukkan masa...","Telah berlaku","Sedang berlaku"]];
+    L.push(...fromPairs("med",m,()=>`Rumus: dari = ATM (Arah, Tempat, Masa). daripada = KABO (Keanggotaan, Asal, Perbandingan, Orang).`,{ty:"b",em:"📖",col:"#ec4899",ti:"Golongan Kata",su:"Tatabahasa BM"}));
+    const h=[["'Meja diperbuat ____ kayu jati.'","daripada","dari"],["'Mesyuarat bermula ____ pukul 9 pagi.'","pada","di"],["Kata ganti diri tepat: 'Ampun tuanku, ____ menjunjung titah.'","patik","saya"],["'Ibu membeli tiga ____ serai.'","batang","pucuk"],["Ayat KK Transitif betul:","Kakak menyiram pokok bunga.","Kakak tersenyum manis."],["'Di antara hobi saya...' salah. Guna:","Antara","Kepada"],["'Hujan lebat ____ perlawanan diteruskan.'","namun begitu","oleh itu"],["'Surat dihantar ____ ayah.'","oleh","dari"],["'Raihan pergi ____ sekolah.'","ke","kepada"],["'Hadiah diberi ____ pemenang.'","kepada","ke"],["'Rindu akan kampung.' 'akan' ialah:","Kata sendi nama","Kata kerja"],["'Ubat itu berasa pahit.' Adjektif:","Pancaindera rasa","Warna"],["Mengapa 'semua pelajar-pelajar' salah?","'Semua' sudah jamak (elak lewah)","Tiada kata kerja"],["Guna 'ialah':","Ibu saya ialah jururawat.","Ibu saya adalah jururawat."],["Guna 'adalah':","Tujuan ini adalah untuk murid.","Tujuan ini ialah untuk murid."],["'ialah' hadir sebelum...","Frasa nama","Frasa adjektif"],["Penjodoh bilangan majalah:","naskhah","keping"],["Penggunaan 'telah' betul:","Mereka telah menang.","Mereka telah akan menang."],["Kata hubung berpasangan tepat:","Baik ... mahupun","Sama ada ... tetapi"],["'Sungguh sangat sejuk' salah kerana...","Penguat berganda lewah","Tiada subjek"],["Kata perintah larangan sopan:","Usah bermain di longkang.","Sila bermain di longkang."],["Ayat tanya tanpa kata tanya:","Raihan sudah siap?","Apakah Raihan sudah siap?"],["Mengapa 'para-para peserta' salah?","'Para' sudah bermaksud ramai","'Peserta' salah eja"],["Guna 'setengah' tepat:","Setengah daripada kek dimakan.","Setengah murid suka bola."],["Guna 'sesetengah' tepat:","Sesetengah orang suka membaca.","Sesetengah gelas pecah."]];
+    L.push(...fromPairs("high",h,()=>`Piawaian DBP: ialah + Frasa Nama; adalah + Frasa Adjektif/Sendi Nama. Elak pengulangan lewah!`,{ty:"b",em:"✨",col:"#f43f5e",ti:"Tatabahasa KBAT",su:"Piawaian DBP"}));
+  } else if(id==="bm2"){
+    const m=[["Kata majmuk mantap betul:","antarabangsa","antara bangsa"],["Kata majmuk mantap betul:","tanggungjawab","tanggung jawab"],["Kata majmuk mantap betul:","kerjasama","kerja sama"],["Kata majmuk mantap betul:","olahraga","olah raga"],["Kata majmuk mantap betul:","bumiputera","bumi putera"],["Kata majmuk mantap betul:","suruhanjaya","suruhan jaya"],["Kata majmuk mantap betul:","warganegara","warga negara"],["Kata majmuk bebas betul:","alat tulis","alattulis"],["Kata majmuk bebas betul:","kapal terbang","kapalterbang"],["Kata majmuk bebas betul:","terima kasih","terimakasih"],["'meN-' + tulis =","menulis","mentulis"],["'meN-' + sapu =","menyapu","mensapu"],["'meN-' + pukul =","memukul","mempukul"],["'meN-' + kira =","mengira","mengkira"],["'meN-' + cat =","mencat","mengecat"],["'meN-' + lap =","mengelap","menlap"],["'bebola' ialah kata ganda...","Separa","Penuh"],["'gunung-ganang' ialah kata ganda...","Berentak","Separa"],["'bukit-bukau' ialah kata ganda...","Berentak","Penuh"],["'murid-murid' ialah kata ganda...","Penuh","Berentak"],["Awalan 'di-' kata kerja dieja:","Rapat (dibaca)","Jauh (di baca)"],["Kata sendi 'di' tempat dieja:","Jauh (di rumah)","Rapat (dirumah)"],["Awalan 'ke-' bilangan 'kedua':","Rapat (kedua)","Jauh (ke dua)"],["Maksud tempat membaca:","perpustakaan","kepustakaan"],["'meN-...-kan' + guna =","menggunakan","mengguna"]];
+    L.push(...fromPairs("med",m,()=>`Huruf awal K, P, S, T gugur dengan 'meN-'. Kata majmuk mantap (15 patah) dieja rapat.`,{ty:"b",em:"🧩",col:"#f472b6",ti:"Imbuhan & Majmuk",su:"Ejaan BM"}));
+    const h=[["Mengapa 'mengepos' betul?","Kata dasar satu suku kata guna 'menge-'","'p' tidak boleh gugur"],["'ambil alih' + meN- =","mengambil alih","mengambilalihi"],["'kuat kuasa' + peN-...-an =","penguatkuasaan","penguat kuasaan"],["'kenal pasti' + meN-...-kan =","mengenal pastikan","mengenalpastikan"],["'ibu bapa' + ke-...-an =","keibubapaan","keibu bapaan"],["'Ayah ____ pokok rambutan.'","menanam","menanami"],["'Liza ____ tetamu air sirap.'","menghidangi","menghidangkan"],["'Liza ____ air sirap kepada tetamu.'","menghidangkan","menghidangi"],["Maksud 'memperbesar':","menjadikan lebih besar","membesar sendiri"],["Mengapa 'memperbesarkan' lewah?","Tiada perlu '-kan' bagi adjektif dengan 'memper-'","Salah kata dasar"],["Kata ganda berimbuhan tepat:","bantu-membantu","membantu-bantu"],["'Suasana pasar malam ____.'","riuh-rendah","compang-camping"],["'Baju pengemis itu ____.'","compang-camping","hiruk-pikuk"],["Kata ganda separa bagi 'daun':","dedaun","daunan"],["Ejaan tepat DBP:","berbahaya","merbahaya"],["Maksud mengubah sesuatu:","mengubah suai","mengubahsuai"],["'meN-' + kritik =","mengkritik","mengritik"],["'meN-' + proses =","memproses","memeroses"],["'meN-...-kan' + stabil =","menstabilkan","menstabili"],["'Polis ____ kawasan itu.'","mengepung","mengkepung"],["Ejaan tepat:","berterbangan","berterbang"],["Makna 'berlari-larian':","Berulang / ramai","Sekali sahaja"],["'satu padu' + meN-...-kan =","menyatupadukan","menyatu padukan"],["Mengapa 'diantara' salah?","'di' kata sendi mesti jarak ('di antara')","Tak boleh guna 'di'"],["Contoh imbuhan sisipan:","gemilang","menggilang"]];
+    L.push(...fromPairs("high",h,()=>`Kata majmuk + awalan/akhiran = JARAK (mengambil alih). Kata majmuk + apitan = RAPAT (penguatkuasaan).`,{ty:"b",em:"🧠",col:"#fb923c",ti:"Hukum Apitan KBAT",su:"DBP Tahun 6"}));
+  } else if(id==="bm3"){
+    const m=[["Pasif: 'Raihan membaca buku.'","Buku dibaca oleh Raihan.","Buku membaca Raihan."],["Pasif: 'Saya menyiapkan latihan.'","Latihan saya siapkan.","Latihan disiapkan oleh saya."],["Pasif: 'Kami menyiram pokok.'","Pokok kami siram.","Pokok disiram oleh kami."],["Pasif: 'Kamu jaga kesihatan.'","Kesihatan kamu jaga.","Kesihatan dijaga oleh kamu."],["Pasif: 'Ibu memasak kari.'","Kari dimasak oleh ibu.","Kari ibu masak."],["Aktif: 'Bola ditendang Azim.'","Azim menendang bola.","Bola menendang Azim."],["Aktif: 'Surat ditulis kakak.'","Kakak menulis surat.","Surat menulis kakak."],["Aktif: 'Lagu aku nyanyikan.'","Aku menyanyikan lagu.","Lagu menyanyikan aku."],["'Tolong tutup pintu.' Ayat...","Perintah (permintaan)","Tanya"],["'Jangan berlari!' Ayat...","Perintah (larangan)","Seruan"],["'Wah, cantiknya lukisan!' Ayat...","Seruan","Penyata"],["'Bilakah lawatan diadakan?' Ayat...","Tanya","Perintah"],["'Malaysia merdeka 1957.' Ayat...","Penyata","Seruan"],["Pola 'Adik makan nasi.'","FN + FK","FN + FA"],["Pola 'Rumah itu besar.'","FN + FA","FN + FN"],["Pola 'Karim seorang jurutera.'","FN + FN","FN + FS"],["Pola 'Bungkusan itu dari Sabah.'","FN + FS","FN + FK"],["Ayat tunggal ada...","1 subjek, 1 predikat","2 kata hubung"],["Ayat majmuk guna...","Kata hubung","Tanda seru"],["Subjek 'Murid membersihkan taman.'","Murid","membersihkan taman"],["Predikat 'Kucing itu tidur.'","tidur","Kucing itu"],["Songsang 'Cikgu sudah tiba.'","Sudah tiba cikgu.","Cikgu tiba sudah."],["Pasif diri pertama betul:","Buku ini aku baca.","Buku ini dibaca oleh aku."],["Pasif diri kedua betul:","Borang itu anda isi.","Borang itu diisi oleh anda."],["Pasif diri ketiga betul:","Pintu dihiasi penduduk.","Pintu penduduk hias."]];
+    L.push(...fromPairs("med",m,()=>`Diri 1 & 2 (saya/kami/kamu/anda): Objek + Pelaku + KK tanpa me-. Diri 3: Objek + di-KK + oleh + Pelaku.`,{ty:"b",em:"🔄",col:"#db2777",ti:"Aktif & Pasif",su:"Sintaksis BM"}));
+    const h=[["Pindah: '\"Saya pergi esok,\" kata Ali.'","Ali berkata bahawa dia pergi keesokan harinya.","Ali berkata saya pergi esok."],["Pindah: '\"Jangan buang sampah!\" tegasnya.'","Dia menegah mereka membuang sampah.","Dia berkata jangan buang."],["Ajuk: 'Ibu menyuruh adik tidur.'","\"Tidur, adik,\" kata ibu.","\"Adik suruh ibu tidur.\""],["Sama maksud: 'Guru memuji Raihan.'","Raihan dipuji oleh guru.","Raihan memuji guru."],["Ayat betul tanpa subjek tergantung:","Oleh sebab hujan, acara ditunda.","Oleh sebab hujan menyebabkan ditunda."],["Paling gramatis:","Buku yang saya pinjam sudah dipulangkan.","Buku yang dipinjam oleh saya."],["Ayat majmuk keterangan:","Mereka bersorak apabila menang.","Mereka bersorak dan menari."],["Aktif transitif tepat:","Dia menjaringkan gol.","Dia terjaring gol."],["Betulkan 'Berbagai jenis kuih':","Pelbagai jenis kuih","Berbagai-bagai kuih-muih"],["'Di dalam mesyuarat...' salah. Guna:","Dalam mesyuarat...","Pada dalam mesyuarat..."],["Songsang pendepanan KK:","Menyanyi merdu penyanyi itu.","Penyanyi itu menyanyi merdu."],["Tanda koma betul:","Ibu membeli ikan, sayur, dan buah.","Ibu membeli, ikan sayur dan buah."],["Kata nafi 'bukan':","Ini bukan milik saya.","Ini tidak milik saya."],["Kata nafi 'tidak':","Makanan ini tidak pedas.","Makanan ini bukan pedas."],["'bukan' hadir sebelum...","FN dan FS","FK dan FA sahaja"],["Ayat jelas tidak taksa:","Ayah membeli buku baharu untuk adik.","Ayah membeli adik buku."],["Silaan paling santun:","Sila duduk di kerusi ini.","Duduk cepat!"],["Pindah tanya: 'Apakah rahsiamu?'","Dia bertanya tentang rahsia saya.","Dia berkata apakah rahsiamu."],["'Kedua-dua murid saling membantu.'","Betul","Salah, perlu bantu-membantu"],["Mengapa 'saling bantu-membantu' salah?","'Saling' sudah berbalas","Salah eja"],["Guna 'demi' betul:","Berkorban demi negara.","Demi untuk berjaya."],["Tanpa lewah:","Kebanyakan murid hadir.","Kebanyakan murid-murid hadir."],["Pendepanan FS:","Ke pasar ibu pergi.","Ibu pergi ke pasar."],["Betulkan 'Saya harap kamu hadir':","Saya berharap agar kamu hadir.","Saya harap hadir-hadir."],["Kata hubung tepat:","Sungguhpun penat, dia tersenyum.","Sungguhpun penat tetapi dia tersenyum."]];
+    L.push(...fromPairs("high",h,()=>`Cakap Pindah: saya→dia, esok→keesokan harinya, sini→situ. Kata nafi: bukan + FN/FS, tidak + FK/FA.`,{ty:"b",em:"📝",col:"#ec4899",ti:"Sintaksis KBAT",su:"Ayat Gramatis"}));
+  } else if(id==="bm4"){
+    const m=[["Ringan tulang","Rajin membantu","Malas"],["Berat tulang","Malas bekerja","Kuat"],["Buah hati","Orang disayangi","Makanan"],["Buah tangan","Hadiah lawatan","Jari cedera"],["Anak emas","Sangat disayangi","Kaya raya"],["Ulat buku","Suka membaca","Serangga"],["Otak cair","Pandai / cepat faham","Pelupa"],["Langkah kanan","Bernasib baik","Berjalan laju"],["Langkah seribu","Lari pantas","Berjalan jauh"],["Cakar ayam","Tulisan buruk","Luka jari"],["Telinga lintah","Pendengaran tajam","Degil"],["Telinga nipis","Cepat marah","Kurang dengar"],["Makan angin","Bersiar-siar","Udara kotor"],["Lipas kudung","Buat kerja pantas","Lambat"],["Gaji buta","Upah tanpa kerja","Gaji hilang"],["Kaki bangku","Tak pandai bola","Suka duduk"],["Tangkai jering","Sangat kedekut","Pemurah"],["Murah hati","Pemurah","Cepat nangis"],["Panjang tangan","Suka mencuri","Rajin"],["Mandi peluh","Bekerja keras","Malas mandi"],["Nilai: memulangkan dompet","Kejujuran","Ketabahan"],["Nilai: gotong-royong kelas","Kerjasama","Keberanian"],["Nilai: bantu warga emas","Prihatin / Baik hati","Berdikari"],["Nilai: berdiri tegak lagu Negaraku","Patriotisme","Kejujuran"],["'Idea utama' perenggan biasanya ialah...","Ayat topik isi penting","Nama penulis"]];
+    L.push(...fromPairs("med",m,p=>`Simpulan bahasa/nilai "${p[0]}" membawa maksud "${p[1]}".`,{ty:"b",em:"💬",col:"#f59e0b",ti:"Simpulan Bahasa & Nilai",su:"BM Tahun 6"}));
+    const h=[["Usaha sikit demi sikit hingga berjaya:","Sedikit-sedikit, lama-lama jadi bukit","Mencurah air ke daun keladi"],["Nasihat tidak diendahkan langsung:","Bagai mencurah air ke daun keladi","Seperti aur dengan tebing"],["Penduduk saling membantu:","Seperti aur dengan tebing","Enau dalam belukar"],["Mementingkan diri sendiri:","Bagai enau dalam belukar","Bulat air kerana pembetung"],["Keputusan melalui muafakat:","Bulat air kerana pembetung, bulat manusia kerana muafakat","Harapkan pagar"],["Orang dipercayai mengkhianati kita:","Harapkan pagar, pagar makan padi","Genggam bara api"],["Buat kerja susah hingga selesai:","Genggam bara api biar sampai jadi arang","Bagai anjing dengan kucing"],["Dua beradik kerap bergaduh:","Bagai anjing dengan kucing","Seperti isi dengan kuku"],["Persahabatan sangat akrab:","Seperti isi dengan kuku","Katak di bawah tempurung"],["Ilmu cetek kerana tidak membaca:","Seperti katak di bawah tempurung","Cincin dengan permata"],["Rindu tanah air walau di perantauan:","Hujan emas di negeri orang, hujan batu di negeri sendiri","Alah bisa tegal biasa"],["Susah jadi senang bila biasa:","Alah bisa tegal biasa","Biar lambat asalkan selamat"],["Sedia awal sebelum susah:","Sediakan payung sebelum hujan","Sudah terhantuk baru terngadah"],["Menyesal selepas musibah berlaku:","Sudah terhantuk baru terngadah","Melentur buluh"],["Didik sejak kecil:","Melentur buluh biarlah dari rebungnya","Kacang lupakan kulit"],["Tidak mengenang budi:","Seperti kacang lupakan kulit","Menatang minyak penuh"],["Jaga anak penuh kasih sayang:","Bagai menatang minyak yang penuh","Berakit-rakit ke hulu"],["Susah dahulu senang kemudian:","Berakit-rakit ke hulu, berenang-renang ke tepian","Yang bulat tak bergolek"],["Jaga tutur kata elak binasa:","Kerana pulut santan binasa, kerana mulut badan binasa","Di mana ada kemahuan"],["Ada usaha pasti ada jalan:","Di mana ada kemahuan, di situ ada jalan","Telur di hujung tanduk"],["Keadaan sangat cemas/bahaya:","Bagai telur di hujung tanduk","Ukur baju di badan sendiri"],["Belanja ikut kemampuan:","Ukur baju di badan sendiri","Besar pasak daripada tiang"],["Punca sungai keruh dan tiada ikan:","Pembuangan sampah & sisa toksik","Penanaman pokok tebing"],["Maksud 'mengerah keringat':","Bekerja keras tanpa penat","Bersenam petang"],["Tindakan tegur rakan buang sampah:","Tegur sopan dan ajak ke tong sampah","Menjerit memarahinya"]];
+    L.push(...fromPairs("high",h,()=>`Kaitkan situasi dengan peribahasa atau nilai murni paling rasional & positif.`,{ty:"b",em:"🌿",col:"#10b981",ti:"Peribahasa & KBAT",su:"Aplikasi Situasi"}));
+  } else if(id==="pi1"){
+    const m=[["Nama lain Surah as-Syarh:","Al-Insyirah","Al-Kafirun"],["Bilangan ayat Surah as-Syarh:","8 ayat","11 ayat"],["Tempat turun Surah as-Syarh:","Makkah","Madinah"],["Maksud 'as-Syarh':","Melapangkan / Kelapangan","Waktu pagi"],["Bilangan ayat Surah ad-Dhuha:","11 ayat","7 ayat"],["Maksud 'ad-Dhuha':","Waktu Dhuha (pagi)","Waktu malam"],["'Bersama kesulitan ada...'","Kemudahan","Kekalahan"],["Terhadap anak yatim (ad-Dhuha):","Jangan dikasari / muliakan","Biarkan"],["Bilangan ayat Surah al-Ma'un:","7 ayat","10 ayat"],["Mendustakan agama (al-Ma'un):","Mengherdik anak yatim","Suka bersedekah"],["Dicela solatnya dalam al-Ma'un:","Lalai dan riak","Khusyuk"],["Panjang Mad Asli:","2 harakat","6 harakat"],["Bilangan huruf Mad:","3 (Alif, Wau, Ya)","5 huruf"],["Mad Wajib Muttasil berlaku dalam...","Satu kalimah","Dua kalimah"],["Mad Jaiz Munfasil berlaku dalam...","Dua kalimah","Satu kalimah"],["Panjang Mad Wajib Muttasil:","4 atau 5 harakat","2 harakat"],["Panjang Mad Aridh Lissukun:","2, 4 atau 6 harakat","1 harakat"],["Mad Iwad berlaku ketika waqaf pada:","Tanwin atas (fathatain)","Tanwin bawah"],["Panjang Mad Iwad:","2 harakat","6 harakat"],["Panjang Mad Lazim Kalimi Muthaqqal:","6 harakat","2 harakat"],["Terhadap peminta sedekah (ad-Dhuha):","Jangan mengherdik","Mengherdik"],["Terhadap nikmat Tuhan (ad-Dhuha):","Sebut & syukuri","Sembunyikan"],["Mukjizat teragung Nabi Muhammad SAW:","Al-Quran","Tongkat"],["Adab memegang mashaf Al-Quran:","Berwuduk & bersih","Sambil makan"],["Hukum belajar ilmu Tajwid:","Fardu Kifayah","Sunat sahaja"]];
+    L.push(...fromPairs("med",m,()=>`Tajwid: Mad Asli = 2h, Wajib Muttasil (1 kalimah) = 4/5h, Jaiz Munfasil (2 kalimah) = 4/5h, Lazim = 6h.`,{ty:"b",em:"📖",col:"#10b981",ti:"Al-Quran & Tajwid",su:"Bidang 1 Tahun 6"}));
+    const h=[["Mengapa 'Inna ma'al 'usri yusra' diulang dua kali?","Menegaskan setiap kesusahan diiringi kemudahan","Menyuruh berputus asa"],["Gagal ujian, ajaran Surah as-Syarh:","Sabar, usaha & tawakal","Berhenti belajar"],["Amalan menghayati Surah al-Ma'un:","Solat ikhlas & bantu miskin","Solat lambat & riak"],["Kesan sikap riak dalam solat:","Menghapus pahala & keikhlasan","Solat jadi lebih lama"],["Mad bertemu hamzah dalam satu kalimah:","Mad Wajib Muttasil","Mad Jaiz Munfasil"],["Mad akhir kalimah 1 + hamzah awal kalimah 2:","Mad Jaiz Munfasil","Mad Iwad"],["Mengapa Mad Aridh hanya masa waqaf?","Huruf akhir dimatikan ketika berhenti","Tiada huruf mad"],["Waqaf tanwin atas selain ta marbutah:","Mad Iwad (2 harakat)","Qalqalah Kubra"],["Tujuan Allah turunkan Surah ad-Dhuha:","Menenangkan Nabi bahawa Allah tidak meninggalkan-Nya","Melarang dakwah"],["Cara syukuri nikmat ilmu (ad-Dhuha):","Amalkan & kongsi ilmu","Sombong pada rakan"],["Mengapa wajib baca bertajwid?","Jaga sebutan & makna ayat","Supaya paling laju"],["Bantu yatim untuk dipuji bercanggah surah...","Al-Ma'un","As-Syarh"],["Makna 'Faidha faraghta fansab':","Selesai tugas, teruskan ibadah lain","Tidur terus"],["Tidak panjangkan Mad Lazim 6 harakat:","Kesalahan Tajwid (lahn)","Bacaan lebih cantik"],["Pengajaran 'Wa ila rabbika farghab':","Berharap & doa hanya pada Allah","Minta pada bomoh"],["Orang enggan bantu benda kecil (al-ma'un):","Kedekut & tak peduli jiran","Pemurah"],["Beza Mad Wajib & Mad Jaiz terletak pada...","1 kalimah vs 2 kalimah","Bilangan hamzah"],["Rakan salah panjang Mad, tindakan terbaik:","Tegur sopan & belajar bersama","Mentertawakan"],["Mengapa ta marbutah tak dibaca Mad Iwad?","Dibaca sebagai bunyi 'ha' mati","Tiada dalam Quran"],["Niat 'Tahadduth bin ni'mah' mestilah...","Bersyukur bukan bermegah","Menunjuk harta"],["Kesan tolong yatim pada masyarakat:","Kurang kemiskinan & erat ukhuwah","Sifat penting diri"],["Mengapa Allah bersumpah waktu Dhuha?","Tunjukkan keagungan & ketenangan","Larang tidur malam"],["Manfaat bacaan Mad:","Jaga irama, makna & ketepatan wahyu","Singkatkan solat"],["Kaitan Surah as-Syarh dengan murid:","Kuatkan jiwa tekun menghadapi ujian","Elak ujian"],["Menghormati Al-Quran sebagai wahyu:","Membaca, tadabbur & beramal","Menyimpan di rak sahaja"]];
+    L.push(...fromPairs("high",h,()=>`Fahami pengajaran surah dalam kehidupan harian & bezakan kedudukan hukum Mad dengan tepat.`,{ty:"b",em:"🌙",col:"#059669",ti:"Tajwid & Kefahaman KBAT",su:"Tahun 6"}));
+  } else if(id==="pi2"){
+    const m=[["Hadis Tahun 6 melarang keras perbuatan...","Rasuah","Gotong-royong"],["Maksud rasuah:","Suapan untuk dapat sesuatu secara batil","Hadiah hari lahir"],["Rasulullah melaknat pemberi rasuah dan...","Penerima rasuah","Penjual jujur"],["Selain pemberi & penerima, siapa dilaknat?","Perantara rasuah","Saksi jujur"],["Rasuah tergolong dosa...","Besar","Kecil"],["Lawan sifat rasuah ialah...","Amanah & integriti","Tamak"],["Maksud 'laknat':","Dijauhkan rahmat Allah","Dipuji ramai"],["Hadis = perkataan, perbuatan & ... Nabi.","Taqrir (pengakuan)","Lukisan"],["Rasuah merosakkan... masyarakat.","Kepercayaan & keadilan","Kecergasan"],["Harta hasil rasuah hukumnya...","Haram","Halal"],["Makan hasil rasuah menyebabkan doa...","Sukar dimakbulkan","Cepat diterima"],["Punca utama rasuah:","Lemah iman & tamak","Rajin sedekah"],["Maksud 'qanaah':","Berasa cukup & syukur rezeki halal","Minta lebih selalu"],["Terima rasuah sikit tetap...","Haram","Makruh"],["Hadiah ikhlas tanpa muslihat:","Harus / digalakkan","Haram"],["Badan antirasuah Malaysia:","SPRM","JPJ"],["Amanah bermaksud laksana tugas dengan...","Jujur & ikhlas","Sambil lewa"],["Murid amanah dalam ujian:","Tidak meniru","Bawa nota"],["Rezeki halal lagi baik:","Halalan Toyyiban","Batil"],["Kesan rasuah pada negara:","Pembangunan terjejas & tak adil","Ekonomi kukuh"],["Cara elak rasuah:","Kuatkan iman & takut Allah","Cari jalan pintas"],["Samaran 'duit kopi' tetap hukumnya...","Haram","Harus"],["Orang jujur akan...","Dimuliakan & dipercayai","Dibenci"],["Kesan rasuah pada hakim:","Keputusan tidak adil","Rakyat bahagia"],["Sifat lawan khianat ialah...","Amanah","Dengki"]];
+    L.push(...fromPairs("med",m,()=>`Hadis: Allah melaknat pemberi, penerima dan perantara rasuah. Rezeki halal melahirkan ketenangan & keberkatan.`,{ty:"b",em:"⚖️",col:"#10b981",ti:"Hadis: Larangan Rasuah",su:"Bidang 2"}));
+    const h=[["Pengawas diberi snek supaya tak catat nama lewat. Hukum?","Haram (rasuah kecil)","Harus sebab murah"],["Beza utama hadiah vs rasuah:","Hadiah ikhlas tanpa syarat; rasuah mengharap balasan batil","Hadiah selalu mahal"],["Mengapa perantara turut dilaknat?","Bersubahat melancarkan kezaliman","Tidak minta bayaran"],["Jambatan dibina melalui rasuah berisiko...","Runtuh & bahayakan nyawa","Lebih kukuh"],["Pegawai tolak suapan membuktikan sifat...","Berintegriti & amanah","Kedekut"],["Kesan rasuah pada dana orang miskin:","Diseleweng & menzalimi mereka","Menambah bantuan"],["Rakan ajak meniru dengan janji belanja:","Tidak jujur & rosakkan integriti","Setia kawan mulia"],["Wang rasuah diderma ke masjid boleh sucikannya?","Tidak boleh; tetap haram","Boleh dapat pahala"],["Langkah taubat dari rasuah:","Berhenti, mohon ampun & pulang hak","Simpan untuk sedekah"],["Mengapa negara tinggi rasuah sukar tarik pelabur?","Kos tak adil & tiada ketelusan","Rakyat rajin"],["Jumpa wang di padang, tindakan berintegriti:","Serah kepada guru / pejabat","Beli mainan"],["Kesan psikologi penerima rasuah:","Gelisah takut terbongkar","Sentiasa tenang"],["Kesan sogokan pada mahkamah:","Orang bersalah terlepas","Undang-undang tegas"],["Mengapa qanaah benteng rasuah?","Hati reda rezeki halal, tak tamak","Berhenti usaha"],["Keberkatan rezeki lebih penting kerana...","Tenangkan jiwa & diterima amal","Rezeki banyak tak guna"],["Peranan ibu bapa banteras rasuah:","Tunjuk teladan jujur & ajar syukur","Ajar jalan pintas"],["Tindakan lihat rasuah di tempat awam:","Lapor pihak berkuasa dengan bukti","Sebar fitnah"],["Kaitan solat khusyuk dengan jauhi rasuah:","Solat cegah keji & mungkar","Tiada kaitan"],["Sifat ketua kelas berintegriti:","Telus, adil & tak pilih kasih","Utamakan kawan rapat"],["Sumbangan ikhlas pada guru vs rasuah:","Tulus tanpa mengharap markah","Beri sehari sebelum markah"],["Kesan integriti pada kemajuan negara:","Sumber diurus telus untuk rakyat","Hapus persaingan sihat"],["Mengapa iman penting dalam integriti?","Sedar Allah Maha Melihat walau tiada kamera","Supaya tak payah kerja"],["Jika kawan ajak langgar peraturan rahsia:","Tolak tegas & nasihat baik","Ikut sebab malu"],["Maksud 'suapan' tidak terhad kepada wang, ia termasuk...","Jawatan, hadiah bersyarat & diskaun khas","Ucapan terima kasih"],["Menyembunyi bukti salah rakan bercanggah dengan...","Kejujuran & keadilan","Sifat penyayang"]];
+    L.push(...fromPairs("high",h,()=>`Nilai niat, syarat balasan, kesan keadilan dan keberkatan rezeki dalam menilai situasi rasuah.`,{ty:"b",em:"🛡️",col:"#059669",ti:"Integriti & Hadis KBAT",su:"Amanah"}));
+  } else if(id==="pi3"){
+    const m=[["Maksud Al-Hadi:","Maha Memberi Petunjuk","Maha Adil"],["Maksud Al-'Adl:","Maha Adil","Maha Mengasihani"],["Qada' dan Qadar ialah Rukun Iman ke-...","6","5"],["Maksud Qada':","Ketentuan Allah sejak azali","Pelaksanaan di dunia"],["Maksud Qadar:","Pelaksanaan ketentuan mengikut ketetapan","Doa sahaja"],["Qada' Muallaq boleh berubah dengan...","Usaha dan doa","Tidak berubah"],["Qada' Mubram bersifat...","Pasti & tidak berubah","Boleh diubah"],["Contoh Qada' Muallaq:","Kejayaan hasil rajin belajar","Tarikh lahir"],["Contoh Qada' Mubram:","Kematian / ajal","Skor larian"],["Bukti Al-Hadi: Allah kurnia...","Akal, pancaindera & wahyu","Harta percuma"],["Bukti Al-'Adl: penciptaan hari...","Akhirat (balasan adil)","Cuti sekolah"],["Sikap bila ditimpa musibah:","Sabar & reda","Salahkan takdir"],["Sikap bila dapat nikmat:","Bersyukur (Alhamdulillah)","Bermegah diri"],["Taufik bermaksud...","Kekuatan beramal soleh","Kekayaan"],["Menyerah kepada Allah selepas usaha:","Tawakal","Putus asa"],["Bilangan Asmaul Husna:","99 nama","50 nama"],["Keadilan Allah tidak menzalimi walau sebesar...","Zarrah","Gunung"],["Kesan iman Qada' Qadar pada jiwa:","Tenang & reda","Sentiasa resah"],["Doa mohon hidayah dalam Al-Fatihah:","Ihdinassiratal mustaqim","Pantun"],["Hakim contohi Al-'Adl dengan...","Adil ikut bukti","Bela rakan"],["Berdoa tanpa usaha adalah sikap...","Berpeluk tubuh / malas","Tawakal"],["Menerima takdir dengan hati terbuka:","Reda","Takbur"],["Kesan beriman kepada Al-Hadi:","Menghargai Al-Quran & ilmu","Tolak nasihat"],["Ilmu ialah petunjuk Allah melalui...","Akal & guru","Nasib"],["Berputus asa dari rahmat Allah adalah sifat...","Dilarang Islam","Digalakkan"]];
+    L.push(...fromPairs("med",m,()=>`Al-Hadi = Hidayah. Al-'Adl = Adil. Mubram = Mesti (ajal/lahir). Muallaq = Usaha + Doa boleh ubah.`,{ty:"b",em:"✨",col:"#14b8a6",ti:"Akidah Tahun 6",su:"Al-Hadi, Al-'Adl & Qada'"}));
+    const h=[["Malas belajar alasan 'sudah takdir':","Fahaman salah; kejayaan perlu usaha","Betul & tawakal"],["Sakit sebelum ujian tapi tetap berubat & reda:","Seimbang ikhtiar dan iman takdir","Lemah semangat"],["Beza adil Allah vs sama rata:","Adil letak sesuatu pada tempatnya","Adil mesti semua sama"],["Bantu rakan lemah membaca contohi sifat...","Al-Hadi","Takbur"],["Mengapa Allah kurnia akal kepada manusia?","Bezakan hak/batil & pikul khalifah","Elak solat"],["Hanya berserah tanpa jumpa doktor menyalahi...","Konsep ikhtiar & tawakal","Wuduk"],["Yakin Al-'Adl menenangkan mangsa zalim kerana...","Allah pasti balas seadil-adilnya","Suruh balas dendam"],["Hikmah ujian hidup:","Tingkat iman, sabar & matang","Tanda Allah benci"],["Doa hidayah dibaca minimum berapa kali sehari dalam fardu?","17 kali (Al-Fatihah)","1 kali"],["Mengapa dua usaha sama tapi hasil beza tetap adil?","Allah nilai usaha, ikhlas & hikmah","Allah silap"],["Berjaya lalu berkata 'Rezeki Allah':","Tanda syukur & iman Qadar","Riak"],["Adil terhadap diri sendiri:","Imbang belajar, ibadah & rehat","Berjaga main gajet"],["Mengapa ajal dirahsiakan?","Agar sentiasa sedia beramal soleh","Lupa akhirat"],["Peranan Al-Quran sebagai bukti Al-Hadi:","Kompas hidup dunia akhirat","Hiasan rumah"],["Doa belum makbul, sikap mukmin:","Bersangka baik & terus doa","Berhenti doa"],["Mengapa iman Qada' Qadar cegah dengki?","Yakin rezeki masing-masing telah diatur","Tak mahu kawan"],["Pengawas adil bertindak dengan...","Catat ikut peraturan tanpa pilih kasih","Hukum tak disukai"],["Selepas usaha gigih untuk peperiksaan:","Doa & tawakal","Koyak buku"],["Kesan masyarakat tiada sifat adil:","Penindasan & pertelingkahan","Aman damai"],["Mengapa bersyukur menambah nikmat?","Janji Allah dalam Al-Quran","Suka belanja"],["Mengapa manusia diberi pilihan ikhtiar?","Wujud nilai pahala & tanggungjawab","Bebas zalim"],["Dua sifat mulia selari Al-Hadi:","Suka belajar & berkongsi kebaikan","Kedekut ilmu"],["Marah takdir buruk bertentangan dengan...","Reda Qada' Qadar","Puasa"],["Mengapa ilmu dunia & akhirat saling berkait?","Kedua-duanya petunjuk Allah untuk manfaat","Ilmu dunia sia-sia"],["Hikmah hidayah berperingkat:","Nilai kesungguhan mencari kebenaran","Menyusahkan"]];
+    L.push(...fromPairs("high",h,()=>`Iman Qada' Qadar = Usaha + Doa + Tawakal + Reda. Al-'Adl = tepat pada tempatnya.`,{ty:"b",em:"🌟",col:"#10b981",ti:"Akidah & Hikmah KBAT",su:"Iman Teguh"}));
+  } else if(id==="pi4"){
+    const m=[["Bilangan hukum taklifi:","5 hukum","3 hukum"],["Wajib: buat dapat pahala, tinggal...","Berdosa","Tidak berdosa"],["Sunat: buat dapat pahala, tinggal...","Tidak berdosa","Berdosa besar"],["Harus: buat atau tinggal...","Tiada pahala / dosa","Wajib tinggal"],["Makruh: tinggal kerana Allah dapat...","Pahala","Dosa"],["Haram: buat berdosa, tinggal...","Pahala","Tiada balasan"],["Contoh Wajib:","Solat 5 waktu","Makan epal"],["Contoh Sunat:","Solat Dhuha & sedekah","Mencuri"],["Contoh Harus:","Tidur & bersukan","Tinggal solat"],["Contoh Makruh:","Makan bawang mentah ke masjid","Menipu"],["Contoh Haram:","Minum arak & judi","Baca Quran"],["Keringanan ibadah disebut:","Rukhsah","Azimah"],["Solat pesakit yang tak mampu berdiri:","Duduk","Gugur terus"],["Tak mampu duduk, solat secara...","Mengiring ke kanan","Berhenti solat"],["Tak mampu mengiring, solat secara...","Menelentang","Tidak perlu"],["Tak mampu gerak anggota:","Isyarat mata / niat hati","Tidur"],["Duduk paling afdal solat duduk:","Iftirasy","Sandar dinding"],["Ganti wuduk bila mudarat kena air:","Tayammum","Basuh minyak"],["Tunduk rukuk solat duduk:","Sedikit (dahi aras lutut)","Sentuh lantai"],["Tunduk sujud solat duduk:","Lebih rendah dari rukuk","Sama tinggi rukuk"],["Rukhsah bukti Islam itu...","Mudah & tidak membebankan","Sempit"],["Syarat utama tayammum:","Tiada air / mudarat kena air","Malas wuduk"],["Sengaja tinggal solat fardu:","Berdosa besar","Harus"],["Menyegerakan berbuka puasa:","Sunat","Makruh"],["Debu tayammum mestilah...","Suci","Berminyak"]];
+    L.push(...fromPairs("med",m,()=>`Urutan solat sakit: Berdiri → Duduk → Mengiring → Menelentang → Isyarat mata → Hati.`,{ty:"b",em:"🕌",col:"#10b981",ti:"Ibadah Tahun 6",su:"5 Hukum & Solat Sakit"}));
+    const h=[["Patah kaki tapi boleh duduk stabil; boleh terus baring?","Tidak; ikut kemampuan tertinggi (duduk)","Boleh sesuka hati"],["Mengapa solat tetap wajib selagi berakal?","Tiang agama & ketenangan jiwa","Menyusahkan"],["Luka tangan tak boleh kena air; wuduknya?","Basuh anggota sihat + tayammum tempat luka","Tak solat sebulan"],["Beza rukuk vs sujud atas kerusi:","Sujud lebih rendah dari rukuk","Rukuk lebih rendah"],["Atlet sihat solat duduk sebab lenguh sikit. Sah fardu?","Tidak sah kerana mampu berdiri","Sah berganda"],["Mengapa tinggal Makruh dapat pahala?","Menahan diri dari perkara dibenci syarak","Tiada larangan"],["Kerja halal niat bantu umat boleh jadi...","Ibadah berpahala","Haram"],["Posisi mengiring menghadap kiblat:","Dada & muka ke kiblat","Belakang ke kiblat"],["Solat isyarat mata diterima kerana...","Allah tak bebani luar kemampuan","Rakaat kurang"],["Beza solat duduk vs qasar:","Cara solat vs ringkas rakaat musafir","Sama maksud"],["Hukum merokok menurut fatwa Malaysia:","Haram (mudarat)","Harus"],["Bantu pesakit hadap kiblat:","Dapat pahala tolong sesama Muslim","Tiada pahala"],["Mengapa perbuatan Harus boleh jadi Wajib?","Makan elak kebuluran / mudarat","Makanan mahal"],["Beza utama Wajib vs Sunat:","Tinggal Wajib berdosa; tinggal Sunat tidak","Dua-dua berdosa"],["Pesakit pengsan seharian penuh:","Tiada taklif ketika hilang akal","Wajib solat pengsan"],["Mengapa bersugi sunat sebelum solat?","Kebersihan mulut & keselesaan jemaah","Ganti wuduk"],["Doa sembuh tapi abaikan ubat:","Kurang tepat; perlu ikhtiar berubat","Paling sempurna"],["Kepala pesakit solat menelentang:","Alas bantal menghadap kiblat","Hadap bawah"],["Kesan faham 5 hukum taklifi:","Hidup berdisiplin halal haram","Bebas tanpa batas"],["Tinggal solat hampir tamat waktu, dahulukan...","Wajib (fardu) sebelum Sunat","Harus dahulu"],["Kelebihan rukhsah solat sakit:","Hubungan pesakit & Allah kekal","Galak berpura sakit"],["Tegas elak Haram sejak Darjah 6:","Benteng awal akhlak & maruah","Halang main"],["Ikhlas bantu ibu bapa memasak:","Dapat pahala bakti","Tiada nilai"],["Berwuduk dengan air terlalu sedikit (tak cukup):","Tayammum jika benar tiada air cukup","Wuduk main-main"],["Hikmah Allah wajibkan kiblat:","Simbol kesatuan umat Islam","Arah angin"]];
+    L.push(...fromPairs("high",h,()=>`Prinsip rukhsah: laksanakan tahap kemampuan tertinggi yang ada; tidak boleh melompat tanpa uzur sah.`,{ty:"b",em:"🤲",col:"#14b8a6",ti:"Rukhsah & Hukum KBAT",su:"Ibadah Praktikal"}));
+  } else if(id==="pi5"){
+    const m=[["Hijrah Nabi dari Makkah ke...","Madinah","Taif"],["Nama asal Madinah:","Yathrib","Syam"],["Masjid pertama dibina masa Hijrah:","Masjid Quba'","Al-Aqsa"],["Masjid pusat pentadbiran Madinah:","Masjid Nabawi","Haram"],["Umat Islam berhijrah dari Makkah:","Muhajirin","Ansar"],["Penduduk asal Madinah yang membantu:","Ansar","Quraisy"],["Perlembagaan bertulis pertama di dunia:","Piagam Madinah","Perjanjian Aqabah"],["Dua kabilah besar Madinah didamaikan:","Aus & Khazraj","Tamim"],["Sahabat teman Nabi ke Gua Thur:","Abu Bakar as-Siddiq","Uthman"],["Tidur di katil Nabi malam Hijrah:","Ali bin Abi Talib","Mus'ab"],["Penghantar makanan ke Gua Thur:","Asma' binti Abu Bakar","Khadijah"],["Bulan pertama kalendar Hijrah:","Muharram","Ramadan"],["Semangat Ansar dahulukan Muhajirin:","Ithar","Hasad"],["Bilangan maksimum salam ziarah:","3 kali","10 kali"],["Tak dijawab selepas 3 salam:","Pulang & sangka baik","Ketuk kuat"],["Batas tubuh wajib ditutup:","Aurat","Hiasan"],["Berdua bukan mahram tempat sunyi:","Khalwat (dilarang)","Diskusi terbuka"],["Seni khat Tahun 6:","Khat Riqa'ah","Gothic"],["Ciri Khat Riqa'ah:","Ringkas, kemas & mudah tulis","Sangat rumit berbunga"],["Arah baca & tulis Jawi:","Kanan ke kiri","Kiri ke kanan"],["3 huruf vokal Jawi:","Alif, Wau, Ya","Ba, Ta, Tha"],["Huruf Jawi tambahan Melayu:","Ca, Nga, Pa, Ga, Nya, Va","Alif, Ba, Ta"],["Titik huruf Pa (ڤ):","3 titik di atas","1 titik di bawah"],["Titik huruf Ca (چ):","3 titik","2 titik atas"],["Kata pinjaman Arab dalam Jawi:","Kekal ejaan asal Arab","Tukar semua vokal"]];
+    L.push(...fromPairs("med",m,()=>`3 asas Madinah: Masjid, Persaudaraan Muhajirin-Ansar, Piagam Madinah. Adab ziarah: salam maks 3 kali.`,{ty:"b",em:"🕌",col:"#10b981",ti:"Sirah, Adab & Jawi",su:"Bidang 5–6"}));
+    const h=[["Mengapa Masjid dibina PERTAMA di Madinah?","Pusat ibadah, perpaduan & pentadbiran","Bangunan pameran"],["Kaitan Piagam Madinah dengan Malaysia:","Harmoni & hak adil berbilang kaum","Utamakan 1 kaum"],["Erti Hijrah bagi murid Tahun 6:","Berubah dari malas kepada rajin","Pindah sekolah"],["Mengapa pasar Islam haramkan riba?","Ekonomi adil & berkat","Halang berniaga"],["Bukti toleransi beragama di Madinah:","Bukan Islam bebas amal agama","Paksa masuk Islam"],["Strategi guna Abdullah bin Uraiqit:","Perancangan teliti & bijak guna kepakaran","Lemah"],["Sikap Abdul Rahman bin Auf tolak harta percuma:","Berdikari cari rezeki halal","Tidak hargai"],["Pengajaran Asma' binti Abu Bakar:","Wanita juga penyumbang besar kebaikan","Tiada peranan"],["Mengapa jaga batas pergaulan lelaki/perempuan?","Pelihara maruah & elak fitnah","Halang belajar"],["Diskusi kumpulan lelaki/perempuan beradab:","Tempat terbuka fokus tugasan","Bilik tertutup"],["Tuan rumah tak jawab salam; sikap terbaik:","Sangka baik (mungkin uzur/solat)","Marah & benci"],["Makanan ziarah kurang digemari:","Syukur & tak mencela","Ejek masakan"],["Ziarah orang sakit di hospital:","Ringkas & doakan sembuh","Bising berjam-jam"],["Mengapa ulama cipta huruf ڤ, چ, ݢ, ڠ, ڽ?","Sesuaikan bunyi bahasa Melayu","Ganti nombor"],["Kelebihan kuasai Khat Riqa'ah:","Latih sabar, teliti & seni kemas","Siap kerja cepat"],["Adab media sosial berlainan jantina:","Bahasa sopan & jaga privasi","Kongsi gambar bebas"],["Mengapa tak wajar kongsi gambar tuan rumah tanpa izin?","Hormati privasi & amanah","Bateri habis"],["Fungsi tulisan Jawi dalam sejarah Melayu:","Medium manuskrip, surat raja & kitab","Baru wujud 2020"],["Kesan umpat tuan rumah selepas pulang:","Fitnah & rosak silaturahim","Dipuji ramai"],["Peranan Masjid Nabawi sebagai pusat ilmu:","Lahir umat berilmu & beradab","Tak perlu sekolah"],["Mengapa Ali jaga barang amanah penduduk Makkah?","Tinggi nilai amanah walau dengan musuh","Takut"],["Kesan jangka panjang Hijrah:","Islam berkembang pesat sebagai tamadun","Terbatas 1 kampung"],["Pengajaran persaudaraan Aus & Khazraj:","Perpaduan hilangkan permusuhan lama","Berhenti bertani"],["Adab sebelum pulang ziarah:","Minta izin & ucap terima kasih","Keluar senyap"],["Beza Khat Riqa'ah vs Nasakh:","Riqa'ah lebih ringkas & padat","Riqa'ah kiri ke kanan"]];
+    L.push(...fromPairs("high",h,()=>`Kaitkan Sirah Madinah dengan perpaduan Malaysia, dan utamakan adab menghormati privasi serta maruah.`,{ty:"b",em:"✒️",col:"#059669",ti:"Sirah & Adab KBAT",su:"Khat Riqa'ah"}));
+  } else if(id==="sn1"){
+    const m=[["Faktor yang diubah dalam eksperimen:","Pemboleh ubah dimanipulasi (PM)","Pemboleh ubah dimalarkan"],["Hasil yang diperhatikan / diukur:","Pemboleh ubah bergerak balas (PB)","PM"],["Faktor yang ditetapkan sama:","Pemboleh ubah dimalarkan (PdM)","PB"],["Ramalan berdasarkan data/pola:","Membuat ramalan","Mengukur"],["Membuat kesimpulan awal sebab sesuatu:","Inferens","Pemerhatian"],["Organ pembiakan lelaki hasilkan sperma:","Testis","Ovari"],["Organ pembiakan perempuan hasilkan ovum:","Ovari","Uterus"],["Tempat persenyawaan sperma & ovum:","Tiub Fallopio","Zakar"],["Tempat embrio membesar menjadi janin:","Uterus (rahim)","Faraj"],["Tempoh kehamilan manusia kira-kira:","9 bulan","3 bulan"],["Sel pembiakan lelaki:","Sperma","Ovum"],["Sel pembiakan perempuan:","Ovum","Sperma"],["Dua bahagian utama sistem saraf:","Pusat & Periferi","Perut & Paru"],["Sistem saraf pusat terdiri daripada otak dan...","Saraf tunjang","Jantung"],["Sistem saraf periferi ialah rangkaian...","Saraf ke seluruh tubuh","Tulang rusuk"],["Organ kawal pemikiran & keseimbangan:","Otak","Ginjal"],["Laluan impuls ke otak dari anggota:","Saraf tunjang & saraf","Salur darah"],["Tindak balas cepat tanpa sedar (cth: tarik tangan dari panas):","Tindakan refleks","Tindakan terkawal"],["Mengangkat tangan menjawab soalan:","Tindakan terkawal","Refleks"],["Kerosakan sistem saraf menjejaskan...","Koordinasi & pergerakan","Warna rambut"],["Alat bantu menganggar jarak:","Pembaris / pita pengukur","Termometer"],["Unit suhu piawai SI/makmal:","Darjah Celsius (°C)","Sentimeter"],["Definisi secara operasi menerangkan apa yang...","Dilakukan & diperhatikan","Dirasa dengan mata"],["Mengapa guna jadual dalam laporan sains?","Susun data teratur & mudah baca","Hias kertas"],["Pakaian sesuai semasa di makmal:","Kasut bertutup & ikut arahan","Selipar & berlari"]];
+    L.push(...fromPairs("med",m,()=>`PM = ubah, PB = hasil/ukur, PdM = sama. Pembiakan: sperma + ovum → persenyawaan di Tiub Fallopio → janin di uterus.`,{ty:"b",em:"🧬",col:"#8b5cf6",ti:"Unit 1–2: Sains",su:"Saintifik & Manusia"}));
+    const h=[["Eksperimen: 'Saiz span berbeza, isi padu air diserap diukur.' Apakah PM?","Saiz span","Isi padu air diserap"],["Dalam eksperimen sama, apakah PB?","Isi padu air diserap","Jenis air"],["Apakah PdM jika jenis air & masa rendam sama?","Jenis air & masa rendam","Saiz span"],["Jika saraf kaki tercedera, kesannya:","Sukar menggerak kaki / hilang deria rasa","Penglihatan hilang"],["Mengapa pembiakan penting bagi manusia?","Meneruskan zuriat & elak kepupusan","Mengurangkan oksigen"],["Perbezaan tindakan terkawal vs refleks:","Terkawal ikut kehendak otak; refleks pantas luar kawalan","Dua-dua tiada saraf"],["Apabila tersepak batu tajam, bahagian lindungi tubuh pantas:","Refleks saraf tunjang","Memori jangka panjang"],["Mengapa eksperimen diulang 3 kali?","Meningkatkan kejituan & kebolehpercayaan data","Membazir bahan"],["Corak data: suhu 20°C→40°C→60°C, masa larut 30s→20s→10s. Corak?","Berkurang","Meningkat"],["Ramalkan masa larut pada suhu 80°C (pola kurang 10s):","0s / hampir serta-merta (jauh lebih cepat)","40 saat"],["Mengapa wanita hamil perlu elak asap rokok?","Membahayakan tumbesaran janin","Menjadikan janin lebih kuat"],["Hubungan antara otak dan deria mata:","Saraf hantar isyarat imej ke otak untuk ditafsir","Mata berfungsi tanpa otak"],["Tujuan hipotesis dibina sebelum eksperimen:","Pernyataan umum kaitan PM & PB untuk diuji","Jawapan akhir tetap"],["Jika pemboleh ubah dimalarkan tidak sama, eksperimen jadi...","Tidak adil / tidak sah","Lebih tepat"],["Mengapa tidur cukup jaga sistem saraf?","Membolehkan otak pulih & tumpuan tinggi","Mengurangkan saiz otak"],["Mengapa sperma ada ekor?","Untuk berenang menuju ovum","Untuk menyimpan makanan"],["Cara jaga kesihatan sistem saraf:","Pakai topi keledar & pemakanan sihat","Berenang dalam ribut"],["Kecederaan saraf tunjang di pinggang boleh sebabkan...","Lumpuh bahagian bawah badan","Suara serak sahaja"],["Semakin laju kipas, semakin cepat kain kering. PM?","Kelajuan kipas","Masa kain kering"],["Ketinggian palang dilompat vs jenis kasut. PB?","Ketinggian lompatan","Jenis kasut"],["Hipotesis betul bagi cahaya & tinggi pokok:","Semakin cukup cahaya, semakin sihat pokok","Cahaya tidak beri kesan"],["Mengapa tidak boleh bermain di makmal sains?","Elak kemalangan bahan kimia & radas kaca","Takut kotor"],["Bila ovum disenyawakan sperma, terbentuk...","Zigot","Kulat"],["Maksud komunikasi dalam kemahiran sains:","Sampaikan data dalam jadual/graf/rajah","Bercakap kuat sahaja"],["Apakah fungsi utama hormon & saraf bekerja bersama?","Kawal atur fungsi tubuh secara seimbang","Menambah berat badan"]];
+    L.push(...fromPairs("high",h,()=>`Kunci KBAT Sains: sentiasa kenal pasti PM (diubah), PB (diukur), dan PdM (sama) bagi setiap eksperimen.`,{ty:"b",em:"🔬",col:"#a855f7",ti:"Saintifik & Saraf KBAT",su:"Eksperimen Adil"}));
+  } else if(id==="sn2"){
+    const m=[["Hidupan seni dilihat guna mikroskop:","Mikroorganisma","Mamalia"],["Contoh kulat mikroorganisma:","Yis & kulapuk","Ameba"],["Contoh protozoa:","Paramesium & Ameba","Yis"],["Alga mikroskopik menjalankan...","Fotosintesis","Penapaian"],["Mikroorganisma paling seni (perlu mikroskop elektron):","Virus","Bakteria"],["5 faktor pertumbuhan mikrob: air, udara, suhu sesuai, nutrien &...","Keasidan sesuai","Bunyi kuat"],["Proses yis menaikkan doh roti:","Pernafasan (bebas karbon dioksida)","Fotosintesis"],["Mikrob jadikan susu sebagai yogurt/keju:","Bakteria","Virus"],["Penyakit berpunca daripada virus:","COVID-19 / Denggi / Demam campak","Patah tulang"],["Cara elak penyakit berjangkit:","Basuh tangan sabun & pakai pelitup","Kongsi tuala muka"],["Contoh bakteria hasilkan makanan:","Bakteria dalam tapai / dadih / tempe","Virus selesema"],["Interaksi dua spesies dapat manfaat bersama:","Mutualisme","Parasitisme"],["Satu dapat manfaat, satu tak terjejas:","Komensalisme","Parasitisme"],["Satu dapat manfaat, satu rugi:","Parasitisme","Mutualisme"],["Contoh mutualisme:","Burung gembala & kerbau","Cacing pita & manusia"],["Contoh komensalisme:","Paku pakis langsuyar & pokok besar","Kutu & kepala"],["Contoh parasitisme:","Kutu pada kucing / cacing pita","Ikan remora & jerung"],["Persaingan antara haiwan sama spesies:","Intraspesies","Interspesies"],["Persaingan antara haiwan berbeza spesies:","Interspesies","Intraspesies"],["Haiwan bersaing dapatkan makanan, air, tempat tinggal &...","Pasangan (intraspesies)","Warna bulu"],["Tumbuhan bersaing untuk cahaya, air, ruang &...","Nutrien / garam mineral","Pasangan"],["Contoh haiwan hidup berkumpulan:","Gajah / singa / semut","Harimau / panda"],["Kelebihan hidup bersendirian:","Kurang persaingan makanan & ruang","Mudah lawan pemangsa besar"],["Kelebihan hidup berkumpulan:","Lindungi anak & cari makan bersama","Tiada persaingan langsung"],["Kulapuk hijau tumbuh pada roti yang...","Lembap & suhu bilik","Kering & beku"]];
+    L.push(...fromPairs("med",m,()=>`Simbiosis: Mutualisme (+/+), Komensalisme (+/0), Parasitisme (+/−). Mikrob perlu: Air, Udara, Nutrien, Suhu & Keasidan.`,{ty:"b",em:"🦠",col:"#8b5cf6",ti:"Unit 3–4: Mikrob & Simbiosis",su:"Interaksi Hidupan"}));
+    const h=[["Roti disimpan dalam peti sejuk lambat berkulat kerana...","Suhu rendah perlahankan pertumbuhan mikrob","Udara jadi penuh"],["Doh roti tanpa gula tidak naik walaupun ada yis kerana...","Tiada nutrien untuk yis bernafas","Terlalu banyak air"],["Mengapa pokok di hutan tebal tumbuh sangat tinggi?","Bersaing mendapatkan cahaya matahari","Mencari udara sejuk"],["Mengapa harimau hidup bersendirian?","Elak bersaing makanan & pertahan wilayah","Takut pada burung"],["Bunglon & belalang bersaing memakan serangga sama. Jenis persaingan?","Interspesies","Intraspesies"],["Dua anak kucing berebut seketul ikan. Jenis persaingan?","Intraspesies","Interspesies"],["Mengapa ikan remora menumpang jerung?","Komensalisme: dapat sisa makan & perlindungan","Parasitisme: cederakan jerung"],["Paku pakis langsuyar tak membunuh pokok besar kerana...","Hanya menumpang untuk dapat cahaya (buat makan sendiri)","Menghisap air dari batang pokok"],["Rafflesia ialah contoh parasitisme kerana...","Menyerap nutrien dari pokok perumah","Beri bunga pada pokok"],["Kesan antibiotik diambil tanpa habis dos:","Bakteria jadi kebal (resistan)","Mikrob terus pupus"],["Mengapa kita perlu menutup mulut bila batuk?","Sekat titisan udara bawa virus/bakteria","Jimat oksigen"],["Mengapa bakteria baik penting dalam usus?","Bantu pencernaan & kawal bakteria jahat","Sebab keracunan"],["Mengapa tapai masam jika terlalu lama diperam?","Penapaian hasilkan asid & alkohol berlebihan","Air hilang semua"],["Jika burung tiada dalam interaksi kerbau-burung, kesannya pada kerbau:","Kutu bertambah & kerbau terganggu","Kerbau terbang"],["Makanan kering seperti keropok lambat rosak kerana...","Ketiadaan air halang pembiakan mikrob","Tiada cahaya"],["Kesan penebangan hutan pada persaingan haiwan:","Ruang & makanan kurang, persaingan memuncak","Haiwan lebih selesa"],["Anak benih ditanam sangat rapat akan...","Tumbuh kurus & terbantut","Sangat rendang"],["Mengapa alga mikroskopik penting dalam rantai makanan air?","Pengeluar makanan & oksigen akuatik","Pemangsa ikan"],["Cara kurangkan jangkitan demam denggi:","Musnahkan tempat takungan air nyamuk Aedes","Buka tingkap luas"],["Apakah sebab yis dianggap mikrob berguna?","Bantu industri roti, kek & tempe","Sebab malaria"],["Bila kucing dirawat buang kutu, ia bebas dari interaksi...","Parasitisme","Mutualisme"],["Mengapa buah dalam tin kedap udara tahan lama?","Tiada udara/oksigen & mikrob telah dibunuh","Terlalu masin"],["Suhu terlalu panas (100°C) membunuh kebanyakan bakteria kerana...","Merencat/rosak struktur sel mikrob","Tambah nutrien"],["Mengapa bunga & lebah mutualisme?","Lebah dapat nektar; bunga didebunga","Lebah makan bunga"],["Jika populasi singa berkurang mendadak, populasi rusa akan...","Meningkat lalu bersaing hebat makanan","Terus pupus serta-merta"]];
+    L.push(...fromPairs("high",h,()=>`Analisis faktor pertumbuhan mikrob (hilangkan 1 faktor → mikrob terencat) dan jenis simbiosis (+/+, +/0, +/−).`,{ty:"b",em:"🌿",col:"#ec4899",ti:"Interaksi & Mikrob KBAT",su:"Sains Tahun 6"}));
+  } else if(id==="sn3"){
+    const m=[["Haiwan sudah tiada langsung di bumi:","Pupus","Terancam"],["Contoh haiwan pupus:","Dinosaur / Dodo / Mammoth","Harimau Malaya"],["Contoh haiwan terancam Malaysia:","Harimau Malaya / Orang utan","Kucing rumah"],["Mengekalkan keadaan asal hutan/haiwan:","Pemeliharaan","Pemuliharaan"],["Mengembalikan semula alam/haiwan yang musnah:","Pemuliharaan","Pemeliharaan"],["Menanam semula pokok di hutan tebang:","Pemuliharaan","Pemeliharaan"],["Mewartakan Taman Negara ialah langkah:","Pemeliharaan","Pemburuan"],["Tarikan atau tolakan ke atas objek:","Daya","Kelajuan"],["Daya menentang arah pergerakan permukaan:","Daya geseran","Graviti"],["Kesan daya pada plastisin:","Mengubah bentuk objek","Mengekalkan bentuk"],["Kesan daya pada bola pegun:","Menggerakkan objek","Hentikan masa"],["Permukaan kasar hasilkan geseran...","Lebih besar","Lebih kecil"],["Minyak pelincir pada rantai basikal bertujuan...","Mengurangkan geseran","Menambah geseran"],["Bunga tayar kereta bertujuan...","Menambah geseran (cengkaman)","Mengurangkan geseran"],["Semakin tinggi altitud dari paras laut, tekanan udara semakin...","Berkurang","Meningkat"],["Alat menyukat tekanan udara:","Barometer","Termometer"],["Rumus kelajuan (K):","Jarak ÷ Masa","Jarak × Masa"],["Rumus jarak (J):","Kelajuan × Masa","Kelajuan ÷ Masa"],["Rumus masa (M):","Jarak ÷ Kelajuan","Jarak × Kelajuan"],["Unit kelajuan kereta di lebuh raya:","km/j","m/s²"]];
+    L.push(...fromPairs("med",m,()=>`J = K × M. Pemeliharaan = jaga asal; Pemuliharaan = pulih semula.`,{ty:"spd",l:"J = Jarak • K = Kelajuan • M = Masa"}));
+    for(let i=0;i<5;i++){const k=60+i*10,t=2+i;L.push(mq("med",`Kereta bergerak ${k*t} km dalam ${t} jam. Kelajuannya?`,`${k} km/j`,`${k+15} km/j`,`K = J ÷ M = ${k*t} ÷ ${t} = ${k} km/j.`,{ty:"spd",l:`${k*t} km ÷ ${t} j`}));}
+    const h=[["Tapak kasut licin mudah tergelincir di lantai basah kerana...","Geseran sangat kecil","Daya graviti hilang"],["Mengapa kapal selam diperbuat keluli sangat tebal?","Tahan tekanan tinggi air laut dalam","Supaya ringan terapung"],["Mengapa pendaki Gunung Kinabalu sesak nafas di puncak?","Tekanan udara rendah & udara nipis","Suhu terlalu panas"],["Penyedut minuman boleh sedut air kerana...","Tekanan udara luar tolak cecair naik","Daya magnet"],["Penggunaan alas bebola pada roda berfungsi...","Mengurangkan geseran pergerakan","Menambah berat"],["Tebang hutan tak terkawal sebabkan...","Habitat musnah & haiwan terancam","Populasi badak naik"],["Kesan buruk daya geseran pada mesin:","Haus, bunyi bising & hasil haba","Mesin lebih sejuk"],["Pemburuan haram gading gajah akibatkan...","Kepupusan gajah","Gajah makin sihat"],["Cara tingkatkan kelajuan kereta mainan di lantai:","Licinkan lantai / kecilkan geseran","Lapik lantai dengan pasir"],["Mengapa tapak penyedut getah melekat pada kaca?","Tekanan udara luar lebih tinggi dari dalam","Ada gam tersembunyi"],["Mengapa pelompat ski pakai baju ketat licin?","Kurangkan rintangan udara","Tambah geseran"],["Jika tiada daya geseran di bumi, kita sukar...","Berhenti, berjalan & memegang barang","Bernafas"],["Mengapa pusat pemuliharaan penyu diwujudkan?","Menetaskan telur & lepaskan anak ke laut","Menjual telur"],["Tiga faktor kelajuan: kereta mana paling laju jika jarak sama?","Masa paling singkat","Masa paling lama"],["Mengapa tayar botak bahaya ketika hujan?","Geseran kurang, sukar membrek","Terlalu berat"]];
+    L.push(...fromPairs("high",h,()=>`Kaitkan geseran, tekanan udara & pemuliharaan dengan aplikasi harian sebenar.`,{ty:"b",em:"⚙️",col:"#8b5cf6",ti:"Daya & Geseran KBAT",su:"Aplikasi Harian"}));
+    for(let i=0;i<10;i++){const k=70+i*5,m=2+(i%3);if(i<5)L.push(mq("high",`Bas bergerak pada ${k} km/j selama ${m} jam. Jarak dilalui?`,`${k*m} km`,`${Math.round(k/m)} km`,`J = K × M = ${k} × ${m} = ${k*m} km.`,{ty:"spd",l:`${k} × ${m}`}));else L.push(mq("high",`Lori dipandu ${k} km/j sejauh ${k*m} km. Masa diambil?`,`${m} jam`,`${m+2} jam`,`M = J ÷ K = ${k*m} ÷ ${k} = ${m} jam.`,{ty:"spd",l:`${k*m} ÷ ${k}`}));}
+  } else if(id==="sn4"){
+    const m=[["Tujuan pengawetan makanan:","Melambatkan makanan rosak oleh mikrob","Tukar warna makanan"],["Pengawetan guna garam banyak:","Pengasinan","Penjerukan"],["Pengawetan guna cuka/gula pekat:","Penjerukan","Penyalaian"],["Buang air guna cahaya matahari/haba:","Pengeringan","Penyejukbekuan"],["Simpan suhu takat beku (0°C ke bawah):","Penyejukbekuan","Pempasteuran"],["Panaskan susu pada suhu tinggi lalu sejukkan cepat:","Pempasteuran","Pelilinan"],["Asapkan daging/ikan di atas api:","Penyalaian","Pembotolan"],["Salut buah epal dengan lilin nipis:","Pelilinan","Pengasinan"],["Buang udara dari beg plastik lalu kedap:","Pembungkusan vakum","Pendidihan"],["Susu kotak tahan lama di rak guna:","Pempasteuran / UHT","Pengeringan"],["Sardin tahan bertahun guna kaedah:","Pengetinan","Penyalaian"],["Buah mangga tahan lama dalam cuka:","Penjerukan","Penyejukan"],["Ikan bilis kering tahan lama melalui:","Pengeringan","Pempasteuran"],["Bahan buangan boleh reput oleh mikrob:","Terbiodegradasi","Tidak terbiodegradasi"],["Contoh sisa terbiodegradasi:","Sisa makanan & daun kering","Botol plastik"],["Contoh sisa tidak terbiodegradasi:","Plastik, kaca & logam","Kulit pisang"],["Kesan bahan buangan tidak diurus baik:","Pencemaran, banjir kilat & penyakit","Sungai jernih"],["3R bermaksud Reduce, Reuse &...","Recycle (Kitar semula)","Remove"],["Warna tong kitar semula KERTAS:","Biru","Jingga"],["Warna tong kitar semula KACA:","Coklat","Biru"],["Warna tong kitar semula PLASTIK & TIN:","Jingga","Coklat"],["Mengguna semula botol kaca jadi pasu:","Reuse (Guna semula)","Recycle"],["Menjadikan kertas lama kertas baharu:","Recycle (Kitar semula)","Reduce"],["Membawa beg kain elak beg plastik:","Reduce (Kurangkan)","Recycle"],["Sisa kimia/toksik kilang patut...","Dirawat sebelum dilupus","Dibuang ke sungai"]];
+    L.push(...fromPairs("med",m,()=>`Tong kitar semula Malaysia: Biru = Kertas, Coklat = Kaca, Jingga = Plastik/Tin Aluminium.`,{ty:"b",em:"🥫",col:"#8b5cf6",ti:"Unit 8–9: Pengawetan & Sisa",su:"KSSR Tahun 6"}));
+    const h=[["Mengapa ikan masin tahan berbulan?","Garam serap kelembapan & rencat mikrob","Garam tambah udara"],["Mengapa vakum cegah kulat?","Tiada udara/oksigen untuk mikrob bernafas","Suhu jadi beku"],["Mengapa susu dipasteur perlu disimpan dalam peti sejuk?","Spora mikrob tertentu masih ada, perlu sejuk","Supaya masam"],["Mengapa pelilinan baik untuk epal eksport?","Halang kehilangan air & mikrob masuk","Jadikan epal masin"],["Mengapa pengetinan mampu tahan bertahun?","Haba bunuh mikrob & tin kedap udara","Tin diperbuat dari plastik"],["Beza penyejukan (4°C) vs penyejukbekuan (−18°C):","Beku hentikan aktiviti mikrob lebih lama","Penyejukan bunuh semua mikrob"],["Kesan jangka panjang sisa plastik dalam laut:","Hidupan marin mati termakan plastik","Batu karang membesar"],["Mengapa sisa makanan sesuai dijadikan baja kompos?","Terbiodegradasi & suburkan tanah","Tak pernah reput"],["Mengapa pembakaran terbuka bahan plastik bahaya?","Bebas gas toksik & jerebu","Suburkan udara"],["Tin kemek atau berkarat jangan dimakan kerana...","Risiko tercemar bakteria berbahaya","Rasa terlalu manis"],["Buang minyak masak ke singki sebabkan...","Saluran tersumbat & pencemaran air","Air jadi lebih jernih"],["Mengapa kaca tidak reput walaupun ratusan tahun?","Bahan tidak terbiodegradasi","Mudah dimakan cacing"],["Kebaikan gabungan 2 kaedah (contoh ikan kering + vakum):","Lebih tahan lama & selamat diangkut","Cepat berkulat"],["Pengawetan ubah rasa & tekstur tetapi kelebihannya...","Jimat kos, mudah bekalan & elak pembaziran","Hilang semua kalori"],["Tindakan terbaik guna kotak minuman kosong:","Bersih & masuk tong kitar semula / kraf","Buang ke longkang"],["Mengapa kita perlu kurangkan guna polistirena?","Sukar reput & rosakkan alam","Terlalu murah"],["Mengapa mangga jeruk lambat busuk?","Keasidan tinggi cuka halang mikrob","Terlalu berair"],["Langkah terawal urus sampah di rumah:","Asingkan sisa ikut jenis (sumber)","Bakar belakang rumah"],["Jika semua orang amalkan 3R, kesannya...","Tapak pelupusan jimat & alam terpelihara","Sampah makin banyak"],["Mengapa kertas perlu dikitar semula?","Selamatkan banyak pokok hutan","Pokok tak perlukan air"],["Buah strawberi disimpan guna sejuk sebab...","Tekstur lembut & kekalkan kesegaran","Supaya rangup"],["Mengapa sisa elektronik (e-waste) tak boleh buang biasa?","Mengandungi logam berat beracun","Mudah terbiodegradasi"],["Cara elak pencemaran beg plastik di pasar raya:","Guna beg kitar semula sendiri","Minta 5 beg tiap barang"],["Pengawetan dengan pendidihan membunuh...","Mikroorganisma aktif","Besi tin"],["Kesan positif teknologi pengawetan bagi negara:","Makanan boleh dieksport & musim tak menentu diatasi","Tiada petani diperlukan"]];
+    L.push(...fromPairs("high",h,()=>`Setiap kaedah pengawetan mengganggu 1 atau lebih faktor pertumbuhan mikrob (air, udara, suhu, keasidan).`,{ty:"b",em:"♻️",col:"#10b981",ti:"Pengawetan & 3R KBAT",su:"Kelestarian Alam"}));
+  } else if(id==="sn5"){
+    const m=[["Gerhana berlaku kerana sifat cahaya...","Bergerak lurus & tak tembus legap","Bengkok bebas"],["Urutan Gerhana Bulan:","Matahari – Bumi – Bulan","Matahari – Bulan – Bumi"],["Urutan Gerhana Matahari:","Matahari – Bulan – Bumi","Matahari – Bumi – Bulan"],["Gerhana Bulan berlaku pada waktu...","Malam (Bulan purnama)","Tengah hari"],["Gerhana Matahari berlaku pada waktu...","Siang (Bulan baru)","Tengah malam"],["Kawasan bayang paling gelap gerhana:","Umbra","Penumbra"],["Kawasan bayang separa gelap gerhana:","Penumbra","Umbra"],["Nama galaksi tempat Sistem Suria berada:","Bima Sakti (Milky Way)","Andromeda"],["Bentuk galaksi Bima Sakti:","Berpilin (spiral)","Segi empat"],["Pusat Sistem Suria ialah...","Matahari","Bumi"],["Planet terbesar dalam Sistem Suria:","Musytari","Marikh"],["Kestabilan binaan bergantung pada luas tapak &...","Ketinggian struktur","Warna cat"],["Semakin luas tapak, kestabilan semakin...","Meningkat","Berkurang"],["Semakin rendah objek, kestabilan semakin...","Meningkat","Berkurang"],["Faktor kekuatan binaan: jenis bahan &...","Bentuk struktur","Harga cat"],["Bentuk paling kuat untuk jambatan:","Gerbang / Kekuda segi tiga","Segi empat tanpa sokongan"],["Bahan paling sesuai bina jambatan gantung:","Keluli & konkrit bertetulang","Kertas kadbod"],["Contoh alatan teknologi komunikasi:","Satelit / telefon pintar","Bajak kayu"],["Kelebihan teknologi dalam pertanian:","Tingkat hasil & jimat tenaga","Kurang makanan"],["Gerhana Matahari tak boleh dilihat mata kasar kerana...","Sinaran merosakkan retina mata","Terlalu gelap"],["Cahaya Matahari yang sampai ke Bumi mengambil masa sekitar:","8 minit","8 saat"],["Bintang ialah objek samawi yang...","Memancarkan cahaya sendiri","Memantul cahaya sahaja"],["Planet ialah objek yang...","Mengorbit bintang / Matahari","Pancar cahaya sendiri"],["Teknologi lestari bermaksud teknologi yang...","Mesra alam & jimat sumber","Mencemarkan udara"],["Contoh pengangkutan berteknologi moden lestari:","Kereta elektrik / LRT","Enjin arang batu"]];
+    L.push(...fromPairs("med",m,()=>`Ingat: Gerhana Bulan = M-B-Bt (Malam). Gerhana Matahari = M-Bt-B (Siang). Kestabilan = Tapak Luas + Rendah.`,{ty:"ecl",m:"solar"}));
+    const h=[["Mengapa Gerhana Matahari jauh lebih singkat daripada Gerhana Bulan?","Bayang Bulan jauh lebih kecil daripada bayang Bumi","Matahari kecil"],["Bila Bulan berada sepenuhnya dalam umbra Bumi, ia kelihatan...","Merah keperangan (Gerhana Bulan Penuh)","Hilang selamanya"],["Mengapa menara tinggi (cth: Menara KL/TRX) dibina bertapak lebar?","Meningkatkan kestabilan elak tumbang","Jimat kaca"],["Mengapa kerusi berkaki 4 lebih stabil dari berkaki 1?","Luas tapak lebih besar","Berat berkurang"],["Antara tin berdiri tegak vs terbaring, mana lebih stabil?","Terbaring (lebih rendah & tapak luas)","Berdiri tegak"],["Mengapa gerbang jambatan guna segi tiga kekuda?","Mengagih beban sekata & tahan lenturan","Lebih cantik sahaja"],["Mengapa astronomi guna teleskop angkasa?","Elak gangguan atmosfera & awan Bumi","Angkasa lebih panas"],["Apakah akibat jika gerhana Matahari berlaku tanpa cermin mata khas?","Kecederaan kekal mata / buta","Mata jadi tajam"],["Kelebihan inovasi kereta elektrik dibanding petrol:","Kurang gas rumah hijau & bunyi bising","Perlu isi petrol"],["Mengapa galaksi Bima Sakti kelihatan seperti jalur putih di langit gelap?","Berbilion bintang jauh berkumpul pada satah galaksi","Awan tebal"],["Mengapa kon stabil?","Pusat graviti rendah & tapak luas","Tiada bucu"],["Bagaimana teknologi satelit bantu ramalan cuaca?","Hantar imej awan & ribut secara masa nyata","Mengawal angin"],["Mengapa botol air kosong lebih mudah tumbang dari botol berisi separuh?","Pusat graviti lebih tinggi & jisim ringan","Botol berisi lebih besar"],["Jika Bumi tidak berputar, apa kesan pada gerhana & siang malam?","Sebelah kekal siang, sebelah kekal malam","Tiada perubahan"],["Mengapa bintang nampak kecil walau sangat besar?","Jaraknya sangat jauh dari Bumi","Saiz sebenarnya kecil"],["Mengapa manusia cipta robot teroka planet Marikh?","Elak risiko bahaya kepada nyawa manusia","Tiada roket"],["Bila memilih bahan binaan bumbung rumah, pertimbangan utama:","Kalis air, kuat & tahan haba","Warna terang sahaja"],["Gerhana Bulan tidak berlaku setiap bulan penuh kerana...","Orbit Bulan condong sedikit terhadap orbit Bumi","Bulan selalu hilang"],["Apakah risiko penyalahgunaan teknologi media sosial?","Berita palsu, ketagihan & buli siber","Lebih pandai sains"],["Bagaimana memastikan struktur kotak kasut lebih kuat?","Tambah lipatan silinder / segi tiga dalam","Warnakan dengan krayon"],["Mengapa cermin mata suria khas (solar filter) selamat untuk gerhana?","Menapis sinaran UV & cahaya melampau","Memperbesar matahari"],["Kesan pembinaan empangan hidroelektrik terhadap alam jika tidak terkawal:","Kawasan hutan tenggelam & ubah ekosistem","Air jadi beku"],["Antara jambatan kayu vs konkrit bertetulang, mana tahan beban lori?","Konkrit bertetulang","Kayu nipis"],["Mengapa kita perlu seimbangkan teknologi dengan pemeliharaan alam?","Menjamin kelangsungan hidup generasi masa depan","Hentikan sains"],["Tanda bumi ini berbentuk sfera semasa gerhana Bulan:","Bayang Bumi pada Bulan melengkung bulat","Bayang segi tiga"]];
+    L.push(...fromPairs("high",h,()=>`Gerhana membuktikan cahaya bergerak lurus & Bumi sfera. Kestabilan = Tapak luas + Pusat graviti rendah.`,{ty:"ecl",m:"lunar"}));
+  } else if(id==="sj1"){
+    const m=[["Tarikh penubuhan Malaysia:","16 September 1963","31 Ogos 1957"],["Tokoh pencetus idea penubuhan Malaysia:","Tunku Abdul Rahman Putra Al-Haj","Tun Hussein Onn"],["Dokumen perjanjian asas penubuhan Malaysia:","Perjanjian Malaysia 1963 (MA63)","Perjanjian Pangkor"],["Suruhanjaya meninjau pendapat rakyat Sabah & Sarawak:","Suruhanjaya Cobbold","Suruhanjaya Reid"],["Bilangan negeri dalam Malaysia:","13 negeri (+ 3 Wilayah Persekutuan)","11 negeri"],["Ibu negeri Selangor:","Shah Alam","Klang"],["Ibu negeri Johor:","Johor Bahru","Muar"],["Ibu negeri Kedah:","Alor Setar","Anak Bukit"],["Ibu negeri Perak:","Ipoh","Kuala Kangsar"],["Ibu negeri Negeri Sembilan:","Seremban","Seri Menanti"],["Ibu negeri Terengganu:","Kuala Terengganu","Kemaman"],["Ibu negeri Sarawak:","Kuching","Miri"],["Ibu negeri Sabah:","Kota Kinabalu","Sandakan"],["Bandar diraja Perak:","Kuala Kangsar","Ipoh"],["Bandar diraja Selangor:","Klang","Shah Alam"],["Bandar diraja Pahang:","Pekan","Kuantan"],["Bandar diraja Johor:","Muar (Bandar Maharani)","Segamat"],["Bandar diraja Negeri Sembilan:","Seri Menanti","Seremban"],["Gelaran ketua negeri Perlis:","Raja","Sultan"],["Gelaran ketua negeri Negeri Sembilan:","Yang di-Pertuan Besar","Sultan"],["Gelaran ketua negeri Pulau Pinang:","Yang di-Pertua Negeri","Sultan"],["Gelaran ketua negeri Melaka:","Yang di-Pertua Negeri","Raja"],["Gelaran ketua negeri Sabah & Sarawak:","Yang di-Pertua Negeri","Sultan"],["Negeri bergelar 'Bumi Kenyalang':","Sarawak","Sabah"],["Negeri bergelar 'Negeri di Bawah Bayu':","Sabah","Perlis"]];
+    L.push(...fromPairs("med",m,()=>`16 Sept 1963 = Hari Malaysia. 4 negeri tiada Sultan guna Yang di-Pertua Negeri: P. Pinang, Melaka, Sabah, Sarawak.`,{ty:"b",em:"🇲🇾",col:"#ef4444",ti:"Unit 1–2: Malaysia & Negeri",su:"MA63 & Geografi Sejarah"}));
+    const h=[["Mengapa 16 September disambut sebagai Hari Malaysia?","Memperingati penyatuan Persekutuan Tanah Melayu, Sabah & Sarawak","Hari kemerdekaan Melaka"],["Mengapa Suruhanjaya Cobbold ditubuhkan?","Mendapatkan persetujuan & pandangan rakyat Sabah dan Sarawak","Memilih bendera negeri"],["Mengapa negeri tanpa Raja bergelar Yang di-Pertua Negeri?","Diterajui gabenor lantikan Yang di-Pertuan Agong","Tiada perlembagaan"],["Beza ibu negeri vs bandar diraja:","Ibu negeri pusat pentadbiran; bandar diraja lokasi istana rasmi","Sama maksud"],["Apakah 3 Wilayah Persekutuan di Malaysia?","KL, Putrajaya & Labuan","KL, Melaka & Penang"],["Putrajaya berfungsi sebagai pusat...","Pentadbiran kerajaan persekutuan","Pelabuhan utama"],["Kuala Lumpur berfungsi sebagai...","Ibu negara Malaysia","Bandar diraja"],["Labuan berperanan sebagai...","Pusat kewangan antarabangsa & pulau bebas cukai","Ibu negeri Sabah"],["Negeri manakah memilih Raja secara sistem Adat Perpatih?","Negeri Sembilan","Pahang"],["Mengapa pembentukan Malaysia mengukuhkan keselamatan serantau?","Menghadapi ancaman komunis secara bersama","Menutup perdagangan"],["Semangat rundingan dalam MA63 mengajar rakyat nilai...","Muafakat, toleransi & saling hormat","Saling bermusuh"],["Negeri 'Darul Makmur' merujuk kepada...","Pahang","Perak"],["Negeri 'Darul Ridzuan' merujuk kepada...","Perak","Kedah"],["Negeri 'Darul Aman' merujuk kepada...","Kedah","Kelantan"],["Negeri 'Darul Iman' merujuk kepada...","Terengganu","Johor"],["Negeri 'Darul Naim' merujuk kepada...","Kelantan","Selangor"],["Negeri 'Darul Ehsan' merujuk kepada...","Selangor","Perlis"],["Negeri 'Darul Ta'zim' merujuk kepada...","Johor","Melaka"],["Jata Negara melambangkan...","Identiti rasmi & perpaduan negeri-negeri Malaysia","Simbol sukan"],["Mengapa penting menghormati lagu negeri masing-masing?","Memupuk cinta akan negeri & negara","Hanya untuk perhimpunan"],["Pemimpin utama Sarawak yang menyokong pembentukan Malaysia:","Temenggong Jugah anak Barieng","Mat Kilau"],["Tokoh utama Sabah semasa pembentukan Malaysia:","Tun Datu Mustapha / Tun Fuad Stephens","Dato' Bahaman"],["Apakah tujuan utama penubuhan Majlis Raja-Raja?","Memelihara kedudukan Raja & perpaduan negara","Menyusun jadual sekolah"],["Mengapa Sabah & Sarawak penting dalam kekayaan negara?","Sumber asli, kepelbagaian budaya & biodiversiti","Tiada hutan"],["Bagaimanakah rakyat raikan Hari Malaysia dengan penuh makna?","Menghayati sejarah & mengeratkan perpaduan kaum","Merungut cuti pendek"]];
+    L.push(...fromPairs("high",h,()=>`Bezakan ibu negeri (pentadbiran) vs bandar diraja (istana) serta gelaran rasmi setiap negeri.`,{ty:"b",em:"🏛️",col:"#f59e0b",ti:"Kenegaraan KBAT",su:"MA63 & Negeri"}));
+  } else if(id==="sj2"){
+    const m=[["Tarikh pengisytiharan Rukun Negara:","31 Ogos 1970","16 September 1963"],["Yang di-Pertuan Agong mengisytiharkan Rukun Negara:","Tuanku Ismail Nasiruddin Shah","Sultan Salahuddin"],["Bilangan prinsip Rukun Negara:","5 prinsip","4 prinsip"],["Bilangan cita-cita Rukun Negara:","5 cita-cita","3 cita-cita"],["Prinsip PERTAMA Rukun Negara:","Kepercayaan kepada Tuhan","Kesopanan dan Kesusilaan"],["Prinsip KEDUA Rukun Negara:","Kesetiaan kepada Raja dan Negara","Keluhuran Perlembagaan"],["Prinsip KETIGA Rukun Negara:","Keluhuran Perlembagaan","Kedaulatan Undang-undang"],["Prinsip KEEMPAT Rukun Negara:","Kedaulatan Undang-undang","Kepercayaan kepada Tuhan"],["Prinsip KELIMA Rukun Negara:","Kesopanan dan Kesusilaan","Kesetiaan kepada Raja"],["Tujuan utama Rukun Negara digubal:","Mengukuhkan perpaduan selepas peristiwa 13 Mei 1969","Menentukan sukan rasmi"],["Majlis yang menggubal Rukun Negara:","Majlis Perundingan Negara (MPN)","Dewan Bandaraya"],["Salah satu cita-cita Rukun Negara: mencapai perpaduan lebih...","Erat","Longgar"],["Cita-cita: memelihara satu cara hidup...","Demokratik","Kasar"],["Cita-cita: mencipta satu masyarakat yang...","Adil","Penting diri"],["Cita-cita: menjamin satu cara...","Liberal terhadap tradisi budaya","Menghapus budaya"],["Cita-cita: membina masyarakat...","Progresif guna sains & teknologi","Mundur"],["Kedaulatan Undang-undang bermaksud semua rakyat...","Patuh pada undang-undang negara","Bebas melanggar"],["Kesopanan dan Kesusilaan tekankan...","Nilai murni, budi bahasa & akhlak","Kekerasan"],["Keluhuran Perlembagaan bermaksud Perlembagaan adalah...","Undang-undang tertinggi negara","Buku cerita"],["Kepercayaan kepada Tuhan memupuk...","Jiwa beragama, amanah & akhlak mulia","Mementingkan diri"],["Berdiri tegak menyanyi Negaraku selaras prinsip ke-...","2 (Kesetiaan kepada Raja & Negara)","4"],["Tidak membuang sampah & beri salam selaras prinsip ke-...","5 (Kesopanan & Kesusilaan)","3"],["Mematuhi peraturan lalu lintas selaras prinsip ke-...","4 (Kedaulatan Undang-undang)","1"],["Menghormati kebebasan agama lain selaras prinsip ke-...","1 & 5","2 sahaja"],["Rukun Negara ialah...","Ideologi kebangsaan Malaysia","Undang-undang jalan raya"]];
+    L.push(...fromPairs("med",m,()=>`Hafal urutan 5 Prinsip: 1 Tuhan • 2 Raja & Negara • 3 Perlembagaan • 4 Undang-undang • 5 Sopan & Susila.`,{ty:"b",em:"⭐",col:"#ef4444",ti:"Unit 3: Rukun Negara",su:"5 Prinsip Perpaduan"}));
+    const h=[["Mengapa Rukun Negara masih sangat relevan hari ini?","Mengukuhkan perpaduan dalam masyarakat majmuk","Sekadar lafaz tanpa makna"],["Tindakan siber buli melanggar prinsip ke-...","5 (Kesopanan dan Kesusilaan)","3"],["Pemandu berhenti di lampu merah amalkan prinsip...","4 (Kedaulatan Undang-undang)","1"],["Mengapa perlembagaan perlu dianggap luhur (tertinggi)?","Melindungi hak semua rakyat secara adil","Supaya sukar dibaca"],["Mengapa prinsip 1 (Tuhan) diletakkan paling awal?","Pegangan agama membentuk insan berakhlak & hormat","Tradisi rawak"],["Masyarakat 'progresif' dalam cita-cita bermaksud...","Maju menguasai sains, teknologi & inovasi","Lupa budaya asal"],["Bagaimana murid Tahun 6 hayati prinsip 2?","Hormat bendera, lagu Negaraku & institusi Raja","Ponteng perhimpunan"],["Apakah kesan jika rakyat abaikan prinsip 4?","Jenayah berleluasa & ketenteraman terancam","Negara aman"],["Mengapa 'liberal terhadap tradisi budaya' penting?","Melahirkan saling hormat kepelbagaian kaum","Paksa 1 budaya"],["Apakah perbezaan melafaz vs menghayati Rukun Negara?","Menghayati = diamalkan dalam tindakan harian","Sama sahaja"],["Apabila rakan agama lain menyambut perayaan, sikap selaras Rukun Negara:","Mengucapkan tahniah & menghormati","Mengejek tradisi"],["Mengapa penting patuhi peraturan sekolah?","Melatih ketaatan pada kedaulatan undang-undang","Takut kawan"],["Apakah maksud 'cara hidup demokratik'?","Rakyat bebas bersuara secara bertanggungjawab ikut undang-undang","Bebas merosak harta"],["Rakyat sebar berita palsu di media sosial langgar prinsip...","4 & 5","2"],["Kesan perpaduan kaum terhadap ekonomi negara:","Pelabur yakin & negara makmur","Ekonomi jatuh"],["Cara memupuk Rukun Negara di padang sukan:","Semangat kesukanan & hormat pengadil","Bergaduh bila kalah"],["Prinsip manakah mengawal tingkah laku tanpa dipantau polis?","1 & 5 (agama & kesusilaan)","3"],["Mengapa peristiwa 13 Mei 1969 jadi pengajaran sejarah?","Menunjukkan pentingnya toleransi & perpaduan","Tiada kesan"],["Masyarakat adil dalam cita-cita bermaksud...","Kekayaan negara dikongsi saksama untuk semua","Hanya segelintir kaya"],["Mengapa menghormati warga emas contoh prinsip 5?","Tanda budi pekerti mulia","Wajib bayar cukai"],["Jika negara ada undang-undang tapi tiada rakyat patuh:","Keamanan gagal tercapai","Tiada masalah"],["Slogan 'Bersatu Teguh, Bercerai Roboh' serasi dengan...","Rukun Negara","Penting diri"],["Bagaimana teknologi boleh bantu cita-cita progresif?","Cipta inovasi hijau & pendidikan digital","Sebar kebencian"],["Mengapa ikrar Rukun Negara dibaca tiap perhimpunan?","Menyemai ingatan & semangat patriotisme","Sekadar masa rehat"],["Rumusan terbaik tentang Rukun Negara:","Asas harmoni, keadilan & kemajuan Malaysia","Hanya untuk murid sekolah"]];
+    L.push(...fromPairs("high",h,()=>`Kaitkan setiap situasi harian dengan prinsip Rukun Negara yang paling tepat (1–5).`,{ty:"b",em:"🤝",col:"#f59e0b",ti:"Penghayatan Rukun Negara",su:"KBAT Perpaduan"}));
+  } else if(id==="sj3"){
+    const m=[["Rumah ibadat umat Islam:","Masjid","Tokong"],["Rumah ibadat penganut Buddha:","Tokong / Wat","Gereja"],["Rumah ibadat penganut Hindu:","Kuil","Masjid"],["Rumah ibadat penganut Kristian:","Gereja","Kuil"],["Rumah ibadat penganut Sikh:","Gurdwara","Tokong"],["Perayaan utama umat Islam:","Hari Raya Aidilfitri & Aidiladha","Deepavali"],["Perayaan masyarakat Cina:","Tahun Baharu Cina","Pesta Kaamatan"],["Perayaan penganut Hindu:","Deepavali","Hari Gawai"],["Perayaan penganut Kristian:","Hari Krismas","Hari Wesak"],["Perayaan penganut Buddha:","Hari Wesak","Aidilfitri"],["Perayaan masyarakat Iban Sarawak:","Hari Gawai","Pesta Kaamatan"],["Perayaan Kadazan-Dusun Sabah:","Pesta Kaamatan","Tahun Baharu Cina"],["Perayaan penganut Sikh:","Hari Vaisakhi","Deepavali"],["Perayaan 'Pesta Cahaya':","Deepavali","Krismas"],["Agama Persekutuan Malaysia:","Islam","Hindu"],["Tradisi ziarah-menziarahi semua kaum masa perayaan:","Rumah Terbuka","Berkampung"],["Pakaian tradisional Melayu lelaki:","Baju Melayu","Dhoti"],["Pakaian tradisional Cina wanita:","Cheongsam","Baju Kurung"],["Pakaian tradisional India wanita:","Sari","Kebaya"],["Alat muzik tradisional Melayu:","Kompang / Rebana","Erhu"],["Alat muzik tradisional Cina:","Erhu / Pipa","Tabla"],["Alat muzik tradisional India:","Tabla / Sitar","Sape"],["Alat muzik tradisional Sarawak:","Sape","Gendang"],["Tarian kebanggaan Kadazan-Dusun Sabah:","Sumazau","Bhangra"],["Tarian tradisional Sarawak:","Ngajat","Zapin"]];
+    L.push(...fromPairs("med",m,()=>`Kenal pasti kaum, rumah ibadat, perayaan & budaya setiap etnik Malaysia.`,{ty:"b",em:"🎉",col:"#ef4444",ti:"Unit 4–6: Kaum & Perayaan",su:"Kepelbagaian Malaysia"}));
+    const h=[["Mengapa 'Rumah Terbuka' unik & penting di Malaysia?","Mengeratkan muhibah merentas kaum dan agama","Mengasingkan jiran"],["Perlembagaan menjamin agama Islam sebagai agama Persekutuan serta...","Agama lain bebas diamalkan aman","Agama lain dilarang"],["Apakah kebaikan kepelbagaian budaya kepada pelancongan negara?","Menarik pelancong luar & jana ekonomi","Menyusahkan pelawat"],["Sifat menghormati rakan berpuasa di bulan Ramadan ialah...","Tidak makan minum secara menunjuk di hadapan mereka","Mengajaknya ponteng puasa"],["Toleransi agama di sekolah boleh dipupuk melalui...","Hormati upacara & elak menghina kepercayaan","Mengejek makanan tradisi"],["Hari Gawai disambut pada 1 Jun setiap tahun sebagai tanda...","Syukur selepas musim menuai padi","Tahun baharu solar"],["Pesta Kaamatan disambut di Sabah pada 30–31 Mei tanda...","Syukur hasil tuaian padi & semangat Bambaazon","Musim tengkujuh"],["Mengapa perayaan Vaisakhi bermakna bagi penganut Sikh?","Mengingati pembentukan Khalsa & musim menuai","Cuti sekolah"],["Apakah nilai murni dalam aktiviti gotong-royong perayaan?","Kerjasama & kasih sayang jiran","Pembaziran"],["Jika dijemput ke rumah rakan bukan Islam, kita perlu...","Menjaga adab, hormat tuan rumah & semak kehalalan makanan","Menolak kasar"],["Peranan makanan tradisi seperti ketupat, kuih bulan & muruku:","Simbol identiti & jambatan persahabatan","Sekadar mahal"],["Bagaimana tarian Sumazau & Ngajat perlu dipelihara?","Perkenalkan kepada generasi muda & persembahan","Ditinggalkan sahaja"],["Mengapa amalan ziarah ziarah-menziarahi kurangkan salah faham kaum?","Kenal adat & hormat satu sama lain secara langsung","Tambah perbalahan"],["Nilai kesyukuran dalam semua perayaan mengajar manusia...","Menghargai rezeki, keluarga & keamanan","Berboros harta"],["Mengapa dilarang bermain mercun secara berbahaya?","Risiko kecederaan, kebakaran & ganggu ketenteraman","Tak cukup bunyi"],["Kesan positif kebebasan beragama di Malaysia:","Rakyat hidup aman & stabil","Negara kucar-kacir"],["Apakah sumbangan etnik Sabah & Sarawak kepada identiti Malaysia?","Memperkaya warisan bahasa, seni & kearifan alam","Tiada sumbangan"],["Cara paling bijak elak pembaziran makanan ketika perayaan:","Masak & ambil ikut keperluan","Buang separuh ke tong"],["Mengapa Sape Sarawak terkenal di persada dunia?","Keunikan bunyi merdu & seni ukiran tradisi","Sangat murah"],["Bagaimana media sosial membantu mempromosi perayaan Malaysia?","Kongsi nilai positif, resipi & ucapan muhibah","Sebar kutukan"],["Mengapa generasi muda wajib belajar sejarah asal usul kaum lain?","Lahirkan empati & semangat Keluarga Malaysia","Tak berguna"],["Simbol lampu minyak (kolam/pelita) pada Deepavali bermaksud...","Kemenangan cahaya atas kegelapan & kebaikan","Musim sejuk"],["Mengapa angpau diberikan ketika Tahun Baharu Cina?","Simbol tuah, restu & kasih sayang","Bayar sewa"],["Tindakan sesuai ketika lalu berhampiran rumah ibadat lain:","Jaga kesopanan & tidak buat bising","Buang sampah"],["Rumusan terbaik kepelbagaian kaum Malaysia:","Kekuatan & keunikan yang perlu dipertahankan bersama","Punca perpecahan"]];
+    L.push(...fromPairs("high",h,()=>`Kepelbagaian etnik & budaya ialah kekuatan Malaysia yang dipupuk melalui sikap hormat & rumah terbuka.`,{ty:"b",em:"🎭",col:"#f59e0b",ti:"Harmoni Budaya KBAT",su:"Perpaduan Etnik"}));
+  } else {
+    // sj4: Unit 7-10 Pemimpin, Ekonomi, Sukan & Dunia
+    const m=[["'Bapa Kemerdekaan' Malaysia:","Tunku Abdul Rahman","Tun Abdul Razak"],["'Bapa Pembangunan' Malaysia:","Tun Abdul Razak","Tun Hussein Onn"],["'Bapa Perpaduan' Malaysia:","Tun Hussein Onn","Tunku Abdul Rahman"],["'Bapa Pemodenan' Malaysia:","Tun Dr. Mahathir Mohamad","Tun Abdullah"],["'Bapa Pembangunan Modal Insan':","Tun Abdullah Ahmad Badawi","Tunku Abdul Rahman"],["Sektor ekonomi utama tanam padi, sawit, getah:","Pertanian","Perkhidmatan"],["Sektor ekonomi gali bijih timah & petroleum:","Perlombongan","Pelancongan"],["Sektor pembuatan kereta (Proton/Perodua):","Perindustrian","Perikanan"],["Sektor pelancongan, perbankan & pendidikan:","Perkhidmatan","Pertanian"],["Jaguh badminton dunia kebanggaan Malaysia:","Datuk Lee Chong Wei","Nicol David"],["Ratu skuasy dunia kebanggaan Malaysia:","Datuk Nicol Ann David","Pandelela Rinong"],["'The Pocket Rocketman' berbasikal trek negara:","Dato' Azizulhasni Awang","Lee Chong Wei"],["Ratu terjun negara pemenang pingat Olimpik:","Datuk Pandelela Rinong","Nicol David"],["Pengasas sukan bola sepak tempatan/Olimpik — penganjur Sukan Komanwel 1998 di Malaysia:","Kuala Lumpur","Kuching"],["Pertubuhan serantau Asia Tenggara:","ASEAN","OIC"],["Tarikh penubuhan ASEAN:","8 Ogos 1967","31 Ogos 1957"],["Pertubuhan negara-negara Islam dunia:","OIC","ASEAN"],["Pertubuhan Bangsa-Bangsa Bersatu:","PBB (UN)","FIFA"],["Pertubuhan negara bekas jajahan British:","Komanwel","NATO"],["Pertubuhan negara berkecuali:","NAM","OIC"],["Komoditi penting petroleum negara diurus oleh:","PETRONAS","POS Malaysia"],["Koridor Raya Multimedia (MSC) diperkenalkan bagi memajukan...","Teknologi maklumat & digital","Pertanian padi"],["Menara berkembar ikonik Kuala Lumpur:","Menara Berkembar PETRONAS","Menara Pisa"],["Sukan tahunan antara negeri di Malaysia:","SUKMA","Piala Dunia"],["Nilai utama wira sukan Malaysia:","Disiplin, tekun & semangat patriotik","Mudah mengalah"]];
+    L.push(...fromPairs("med",m,()=>`Hafal gelaran PM (Merdeka, Pembangunan, Perpaduan, Pemodenan, Modal Insan) dan pertubuhan ASEAN, OIC, PBB, Komanwel, NAM.`,{ty:"b",em:"🏆",col:"#ef4444",ti:"Unit 7–10: Malaysia Dunia",su:"Pemimpin, Ekonomi & Sukan"}));
+    const h=[["Mengapa Tun Abdul Razak digelar Bapa Pembangunan?","Melancarkan FELDA & Dasar Ekonomi Baru membasmi kemiskinan","Membina KLCC"],["Mengapa sektor ekonomi Malaysia dipelbagaikan (bukan 1 sahaja)?","Mengurangkan risiko jika harga satu komoditi jatuh","Menghalang pelancong"],["Kesan kejayaan Datuk Lee Chong Wei & Nicol David pada rakyat:","Menyatukan rakyat pelbagai kaum bersorak untuk Malaysia","Memisahkan kaum"],["Mengapa Malaysia aktif dalam ASEAN?","Menjamin keamanan, perdagangan & kerjasama serantau Asia Tenggara","Memulakan perang"],["Apakah peranan Malaysia dalam pasukan pengaman PBB?","Membantu keamanan global & misi kemanusiaan","Mengambil alih negara"],["Mengapa industri pelancongan sangat menguntungkan?","Jana tukaran wang asing, peluang kerja & promosi budaya","Tutup lapangan terbang"],["Apakah sumbangan penting Menara Berkembar PETRONAS kepada negara?","Simbol kemajuan kejuruteraan & tarikan pelancong dunia","Gudang padi"],["Mengapa Proton & Perodua banggakan rakyat?","Bukti keupayaan teknologi automotif tempatan","Dimport sepenuhnya"],["Bagaimana rakyat boleh menyokong ekonomi tempatan?","Membeli barangan buatan Malaysia","Boikot semua kedai tempatan"],["Mengapa semangat kesukanan penting walaupun kalah?","Menjaga maruah negara & menghormati lawan","Mengaku lemah"],["Pencapaian Azizulhasni Awang membuktikan bahawa...","Saiz fizikal kecil bukan penghalang juara dunia dengan usaha gigih","Hanya atlet besar boleh menang"],["Apakah kepentingan PETRONAS kepada pembangunan negara?","Sumber hasil negara untuk infrastruktur, pendidikan & kesihatan","Sekadar jual mainan"],["Mengapa Malaysia menentang penindasan melalui OIC & PBB?","Prinsip kemanusiaan, keadilan & keamanan sejagat","Kepentingan peribadi"],["Mengapa NAM (Pergerakan Negara-Negara Berkecuali) penting?","Malaysia bebas bersahabat tanpa memihak blok kuasa besar","Melarang perdagangan"],["Bagaimana sukan sekolah menyokong masa depan sukan negara?","Mencungkil bakat muda sejak bangku sekolah","Buang masa belajar"],["Kesan kemudahan LRT/MRT/lebuh raya kepada ekonomi:","Perjalanan pantas, logistik lancar & tingkat pelaburan","Perlahan kerja"],["Mengapa Tun Hussein Onn digelar Bapa Perpaduan?","Menekankan keharmonian kaum & kestabilan negara","Membina satelit"],["Mengapa pendidikan berkualiti penting bagi Modal Insan?","Melahirkan tenaga kerja mahir, inovatif & berakhlak","Elak industri"],["Apakah bukti Malaysia dihormati di persada dunia?","Sering dipilih menjadi tuan rumah persidangan & sukan besar","Tidak pernah dikunjungi"],["Apakah peranan Malaysia membantu mangsa bencana negara jiran?","Semangat kemanusiaan & setiakawan serantau","Tiada guna"],["Mengapa kelapa sawit menjadi tanaman komoditi utama Malaysia?","Hasil tinggi & permintaan global untuk makanan/industri","Tumbuh di padang pasir"],["Cara murid Tahun 6 menyumbang mengharumkan nama Malaysia:","Cemerlang ilmu, akhlak mulia, inovasi & sukan","Merungut setiap hari"],["Mengapa penganjuran Sukan Komanwel 1998 membanggakan?","Malaysia negara Asia pertama menganjurkannya dengan jayanya","Tiada peserta hadir"],["Hubungan antara kestabilan politik dengan ekonomi maju:","Politik stabil tarik pelabur & jamin pertumbuhan mampan","Tiada hubungan"],["Rumusan sumbangan semua Perdana Menteri Malaysia:","Masing-masing menyumbang mengikut cabaran era membina negara","Tiada jasa"]];
+    L.push(...fromPairs("high",h,()=>`Kaitkan jasa pemimpin, kepelbagaian ekonomi, semangat wira sukan & diplomasi antarabangsa Malaysia.`,{ty:"b",em:"🌍",col:"#f59e0b",ti:"Pemimpin & Dunia KBAT",su:"Sejarah Tahun 6"}));
+  }
+
+  // Shuffle options deterministically & guarantee exactly 50 (25 med + 25 high)
+  const r=rngOf("Q_"+id);
+  const out=[];const seen=new Set();
+  for(const item of L){
+    const key=item.lv+"|"+item.q;
+    if(seen.has(key)) continue;
+    seen.add(key);
+    const sw=r()<.5;
+    out.push({i:out.length,lv:item.lv,q:item.q,opts:sw?[item.bad,item.ok]:[item.ok,item.bad],ans:sw?1:0,nt:item.nt,vs:item.vs});
+  }
+  QCACHE.set(id,out);
+  return out;
+}
+
+/* ── 6. STATE & STORAGE ── */
+const KEY="raihan_y6_orbit_v2";
+const defState=()=>({
+  prof:{name:"Raihan",cls:"Darjah 6 Cemerlang",sch:"Sekolah Kebangsaan • Kurikulum KSSR Semakan Terkini",av:0},
+  theme:"dark",audio:true,streak:0,bestStreak:0,ans:{}
+});
+let S=loadS();
+function loadS(){try{const raw=localStorage.getItem(KEY);if(raw){const p=JSON.parse(raw);return Object.assign(defState(),p,{prof:Object.assign(defState().prof,p.prof||{})});}}catch(e){}return defState();}
+function saveS(){try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){}}
+
+let curSubjIdx=0, curSubId=null, curFilt="all", curPos=0, showNote=false, mapOpen=false;
+let mode3d="orbit", autoSpin=true, angle=0, targetAngle=0, dragging=false, dragX=0, dragStartA=0, dragMoved=false;
+
+/* ── 7. STATS ── */
+function subStats(subId){
+  const qs=getQs(subId), rec=S.ans[subId]||{};
+  let tot=qs.length, done=0, ok=0, bad=0, mD=0, mOk=0, hD=0, hOk=0;
+  qs.forEach(q=>{
+    const a=rec[q.i];
+    if(a===undefined) return;
+    done++;
+    const good=(a===q.ans);
+    if(good) ok++; else bad++;
+    if(q.lv==="med"){mD++; if(good) mOk++;} else {hD++; if(good) hOk++;}
+  });
+  return {tot,done,ok,bad,mD,mOk,hD,hOk,pct:tot?Math.round(ok/tot*100):0,acc:done?Math.round(ok/done*100):0};
+}
+function subjStats(sj){
+  let tot=0,done=0,ok=0,bad=0,hOk=0;
+  sj.subs.forEach(s=>{const x=subStats(s.id);tot+=x.tot;done+=x.done;ok+=x.ok;bad+=x.bad;hOk+=x.hOk;});
+  return {tot,done,ok,bad,hOk,pct:tot?Math.round(ok/tot*100):0,acc:done?Math.round(ok/done*100):0};
+}
+function allStats(){
+  let tot=0,done=0,ok=0,bad=0,hOk=0,subjsTouched=0,subsDone=0;
+  SUBJS.forEach(sj=>{
+    const x=subjStats(sj);tot+=x.tot;done+=x.done;ok+=x.ok;bad+=x.bad;hOk+=x.hOk;
+    if(x.done>0) subjsTouched++;
+    sj.subs.forEach(s=>{if(subStats(s.id).done>=50) subsDone++;});
+  });
+  const acc=done?Math.round(ok/done*100):0;
+  const stars=ok*1 + hOk*1 + subsDone*10;
+  const lvl=Math.max(1,Math.floor(stars/25)+1);
+  return {tot,done,ok,bad,hOk,acc,stars,lvl,subjsTouched,subsDone};
+}
+
+/* ── 8. BACKGROUND STARS & CONFETTI ── */
+const bgC=$("bgC"), bgX=bgC.getContext("2d");
+const fxC=$("fxC"), fxX=fxC.getContext("2d");
+let stars=[], parts=[];
+function rsz(){
+  bgC.width=fxC.width=innerWidth; bgC.height=fxC.height=innerHeight;
+  stars=Array.from({length:75},()=>({x:Math.random()*bgC.width,y:Math.random()*bgC.height,r:Math.random()*1.8+.4,a:Math.random(),s:Math.random()*.02+.006}));
+}
+addEventListener("resize",rsz); rsz();
+function burst(n=34){
+  const cs=["#facc15","#38bdf8","#ec4899","#4ade80","#a855f7","#fb923c"];
+  for(let i=0;i<n;i++) parts.push({x:innerWidth/2,y:innerHeight*.42,vx:(Math.random()-.5)*11,vy:Math.random()*-9-2,g:.26,sz:Math.random()*7+4,c:cs[i%cs.length],l:65+Math.random()*30,r:Math.random()*6});
+}
+function tick(){
+  bgX.clearRect(0,0,bgC.width,bgC.height);
+  const light=document.documentElement.dataset.theme==="light";
+  stars.forEach(st=>{
+    st.a+=st.s; const op=.25+.55*Math.abs(Math.sin(st.a));
+    bgX.fillStyle=light?`rgba(139,92,246,${op*.45})`:`rgba(255,255,255,${op})`;
+    bgX.beginPath(); bgX.arc(st.x,st.y,st.r,0,Math.PI*2); bgX.fill();
+  });
+  if(parts.length){
+    fxX.clearRect(0,0,fxC.width,fxC.height);
+    for(let i=parts.length-1;i>=0;i--){
+      const p=parts[i]; p.vy+=p.g; p.x+=p.vx; p.y+=p.vy; p.r+=.14; p.l--;
+      fxX.save(); fxX.translate(p.x,p.y); fxX.rotate(p.r); fxX.globalAlpha=Math.max(0,p.l/80);
+      fxX.fillStyle=p.c; fxX.fillRect(-p.sz/2,-p.sz/2,p.sz,p.sz*.6); fxX.restore();
+      if(p.l<=0) parts.splice(i,1);
+    }
+  }
+  // 3D Orbit / Carousel motion
+  if(!dragging){
+    if(autoSpin && $("hubView").classList.contains("hidden")===false){
+      targetAngle += (mode3d==="orbit"?0.18:0.06);
+    }
+    angle += (targetAngle-angle)*0.11;
+  }
+  layout3D();
+  requestAnimationFrame(tick);
+}
+
+/* ── 9. 3D INTERACTIVE ORBIT & CAROUSEL ── */
+function build3D(){
+  const ring=$("cring"), strip=$("strip");
+  ring.innerHTML=""; strip.innerHTML="";
+  SUBJS.forEach((sj,i)=>{
+    const el=document.createElement("div");
+    el.className="scard3d";
+    el.style.background=sj.grad;
+    el.innerHTML=`<div class="sico3d">${subIco(sj.id,46)}</div><div><h3>${sj.name}</h3><small>${sj.subs.length} Subtopik • ${sj.subs.length*50} Soalan</small></div><div style="width:100%;"><div class="bar"><i id="b3_${sj.id}" style="width:0%"></i></div><div id="p3_${sj.id}" style="font-size:.8rem;font-weight:800;margin-top:4px;">0%</div></div><span class="ochip">Buka Subtopik →</span>`;
+    el.addEventListener("click",()=>{
+      if(dragMoved) return;
+      if(curSubjIdx===i) openSubject(i);
+      else focusSubj(i);
+    });
+    ring.appendChild(el);
+
+    const sb=document.createElement("button");
+    sb.className="sbtn"; sb.id="sb_"+i;
+    sb.innerHTML=`<span style="width:12px;height:12px;border-radius:50%;background:${sj.col};"></span><strong>${sj.name}</strong><small id="ss_${sj.id}">0/${sj.subs.length*50}</small>`;
+    sb.onclick=()=>{SFX.click(); focusSubj(i);};
+    strip.appendChild(sb);
+  });
+}
+function layout3D(){
+  const cards=$("cring").children; if(!cards.length) return;
+  const w=$("stage3d").clientWidth||800;
+  const rx=Math.min(310,Math.max(135,w*.34));
+  const rz=mode3d==="orbit"?165:265;
+  let best=0, bestZ=-1e9;
+  for(let i=0;i<cards.length;i++){
+    const deg=angle + i*60;
+    const rad=deg*Math.PI/180;
+    const x=Math.sin(rad)*rx;
+    const z=Math.cos(rad)*rz;
+    const y=mode3d==="orbit"?Math.sin(rad*1)*-36:0;
+    const norm=(z+rz)/(2*rz); // 0 back .. 1 front
+    const sc=0.62+norm*0.42;
+    const op=0.38+norm*0.62;
+    cards[i].style.transform=`translate3d(${x.toFixed(1)}px,${y.toFixed(1)}px,${z.toFixed(1)}px) scale(${sc.toFixed(3)})`;
+    cards[i].style.opacity=op.toFixed(2);
+    cards[i].style.zIndex=Math.round(norm*40)+1;
+    cards[i].classList.toggle("front",norm>.85);
+    if(z>bestZ){bestZ=z;best=i;}
+  }
+  $("corePl").style.opacity=mode3d==="orbit"?"1":"0";
+  $("corePl").style.transform=mode3d==="orbit"?"scale(1)":"scale(.5)";
+  if(best!==curSubjIdx){curSubjIdx=best; updateSpot();}
+}
+function focusSubj(i){
+  curSubjIdx=(i+SUBJS.length)%SUBJS.length;
+  // Nearest angle so card i sits at 0 mod 360
+  const want=-curSubjIdx*60;
+  let diff=((want-targetAngle)%360+540)%360-180;
+  targetAngle+=diff;
+  autoSpin=false; $("btnAuto").textContent="▶️ Auto: OFF";
+  SFX.sw(); updateSpot();
+}
+function updateSpot(){
+  const sj=SUBJS[curSubjIdx], st=subjStats(sj);
+  $("spIco").style.background=sj.grad; $("spIco").innerHTML=subIco(sj.id,28);
+  $("spNm").textContent=sj.full;
+  $("spMeta").textContent=`${sj.subs.length} subtopik • ${st.done}/${st.tot} dijawab • ${st.acc}% tepat`;
+  SUBJS.forEach((_,i)=>{const el=$("sb_"+i); if(el) el.classList.toggle("act",i===curSubjIdx);});
+}
+
+// Drag / Touch for 3D Stage
+const st3=$("stage3d");
+st3.addEventListener("pointerdown",e=>{dragging=true;dragMoved=false;dragX=e.clientX;dragStartA=angle;});
+addEventListener("pointermove",e=>{
+  if(!dragging) return;
+  const dx=e.clientX-dragX;
+  if(Math.abs(dx)>6) dragMoved=true;
+  angle=targetAngle=dragStartA+dx*0.42;
+});
+addEventListener("pointerup",()=>{if(dragging){dragging=false;setTimeout(()=>dragMoved=false,60);}});
+
+/* ── 10. DASHBOARD & DONUT CHART ── */
+function renderDash(){
+  const P=S.prof, A=allStats();
+  $("avSvg").innerHTML=avSvg(P.av);
+  $("pTitle").textContent=`${P.name} — Murid Darjah 6`;
+  $("brandTxt").textContent=`Galaksi Ilmu ${P.name}`;
+  $("coreNm").textContent=P.name.toUpperCase();
+  $("pSchool").textContent=P.sch;
+  $("tClass").textContent=`🎓 ${P.cls}`;
+  const titles=["Penjelajah Ilmu","Bintang Harapan","Cendekiawan Muda","Wira KBAT","Juara Galaksi"];
+  $("tLvl").textContent=`⭐ Tahap ${A.lvl}: ${titles[Math.min(4,A.lvl-1)]}`;
+  $("tStr").textContent=`🔥 Streak: ${S.streak}`;
+  $("kAns").textContent=`${fmt(A.done)} / ${fmt(A.tot)}`;
+  $("kAcc").textContent=`${A.acc}%`;
+  $("kHi").textContent=`${A.hOk}`;
+  $("kStar").textContent=`${A.stars} ⭐`;
+  $("ovCnt").textContent=`${fmt(A.done)} dijawab`;
+
+  // Update 3D cards & strip progress
+  SUBJS.forEach(sj=>{
+    const x=subjStats(sj);
+    const b=$("b3_"+sj.id), p=$("p3_"+sj.id), ss=$("ss_"+sj.id);
+    if(b) b.style.width=`${Math.round(x.done/x.tot*100)}%`;
+    if(p) p.textContent=`${x.acc}% tepat (${x.done}/${x.tot})`;
+    if(ss) ss.textContent=`${x.done}/${x.tot}`;
+  });
+  updateSpot();
+
+  // Donut Chart (SVG)
+  const C=2*Math.PI*82;
+  const segs=[
+    {lbl:"Betul",val:A.ok,col:"#22c55e"},
+    {lbl:"Salah",val:A.bad,col:"#f43f5e"},
+    {lbl:"Belum Dijawab",val:Math.max(0,A.tot-A.done),col:"rgba(148,163,184,0.32)"}
+  ];
+  let off=0, svg=`<circle cx="110" cy="110" r="82" fill="none" stroke="rgba(148,163,184,0.16)" stroke-width="26"/>`;
+  segs.forEach(s=>{
+    const len=(s.val/A.tot)*C;
+    svg+=`<circle cx="110" cy="110" r="82" fill="none" stroke="${s.col}" stroke-width="26" stroke-dasharray="${len.toFixed(2)} ${(C-len).toFixed(2)}" stroke-dashoffset="${(-off).toFixed(2)}" stroke-linecap="${s.val>0?"butt":"round"}"/>`;
+    off+=len;
+  });
+  $("dSvg").innerHTML=svg;
+  $("dPct").textContent=`${A.acc}%`;
+  $("dSub").textContent=`${A.ok} Betul / ${A.done}`;
+  $("dLeg").innerHTML=segs.map(s=>`<div class="lrow"><span><i style="background:${s.col}"></i>${s.lbl}</span><strong>${fmt(s.val)} (${Math.round(s.val/A.tot*100)}%)</strong></div>`).join("")+`<div class="lrow"><span><i style="background:#facc15"></i>Streak Terbaik</span><strong>${S.bestStreak} 🔥</strong></div>`;
+
+  // Mastery bars
+  $("mlist").innerHTML=SUBJS.map((sj,i)=>{
+    const x=subjStats(sj);
+    return `<div class="mitem" onclick="window._openS(${i})"><div class="mtop"><span>${sj.full}</span><span>${x.ok} betul / ${x.done} • ${x.acc}%</span></div><div class="mtrk"><div class="mfil" style="width:${Math.round(x.done/x.tot*100)}%;background:${sj.grad};"></div></div></div>`;
+  }).join("");
+
+  // Badges
+  const bd=[
+    ["🚀","Langkah Pertama","Jawab 1 soalan",A.done>=1],
+    ["🔥","Rentak Panas","Streak 5 betul",S.bestStreak>=5],
+    ["🧭","Penjelajah 6 Subjek","Cuba semua 6 subjek",A.subjsTouched>=6],
+    ["🧠","Master KBAT","10 KBAT tinggi betul",A.hOk>=10],
+    ["📚","Rajin 100","Jawab 100 soalan",A.done>=100],
+    ["👑","Juara Subtopik","Siap 1 subtopik penuh",A.subsDone>=1]
+  ];
+  const un=bd.filter(x=>x[3]).length;
+  $("bCnt").textContent=`${un} / 6 Dibuka`;
+  $("badges").innerHTML=bd.map(b=>`<div class="bdg ${b[3]?"on":""}"><div class="e">${b[0]}</div><strong>${b[1]}</strong><small>${b[2]}</small></div>`).join("");
+}
+window._openS=i=>openSubject(i);
+
+/* ── 11. NAVIGATION & SUBTOPICS ── */
+function showView(id){
+  ["hubView","subView","quizView"].forEach(v=>$(v).classList.toggle("hidden",v!==id));
+  scrollTo({top:0,behavior:"smooth"});
+}
+function openSubject(i){
+  curSubjIdx=i; const sj=SUBJS[i]; SFX.click();
+  $("svIco").style.background=sj.grad; $("svIco").innerHTML=subIco(sj.id,34);
+  $("svNm").textContent=sj.full; $("svDesc").textContent=sj.desc;
+  const g=$("stgrid"); g.innerHTML="";
+  sj.subs.forEach(st=>{
+    const x=subStats(st.id);
+    const c=document.createElement("div");
+    c.className="stcard glass";
+    c.innerHTML=`<div style="display:flex;justify-content:space-between;align-items:center;"><span class="tag" style="background:${sj.col};color:#fff;border:none;">${st.c}</span><strong style="font-size:.82rem;">${x.acc}% tepat</strong></div><h3 style="margin:0;font-size:1.03rem;">${st.t}</h3><p style="margin:0;color:var(--soft);font-size:.82rem;">${st.d}</p><div class="stlvls"><div class="lv"><b><span>Sederhana</span><span>${x.mD}/25</span></b><div class="bar"><i style="width:${x.mD/25*100}%"></i></div></div><div class="lv"><b><span>KBAT Tinggi</span><span>${x.hD}/25</span></b><div class="bar"><i style="width:${x.hD/25*100}%"></i></div></div></div><div style="display:flex;justify-content:space-between;align-items:center;margin-top:auto;"><small style="color:var(--soft);">${x.done}/50 dijawab</small><span class="btn pri" style="padding:5px 12px;font-size:.78rem;">Mula →</span></div>`;
+    c.onclick=()=>openQuiz(st.id);
+    g.appendChild(c);
+  });
+  showView("subView");
+}
+
+/* ── 12. QUIZ ENGINE ── */
+function filteredQs(){
+  const qs=getQs(curSubId), rec=S.ans[curSubId]||{};
+  if(curFilt==="med") return qs.filter(q=>q.lv==="med");
+  if(curFilt==="high") return qs.filter(q=>q.lv==="high");
+  if(curFilt==="un") return qs.filter(q=>rec[q.i]===undefined);
+  if(curFilt==="bad") return qs.filter(q=>rec[q.i]!==undefined && rec[q.i]!==q.ans);
+  return qs;
+}
+function openQuiz(subId){
+  curSubId=subId; curFilt="all"; curPos=0; showNote=false;
+  document.querySelectorAll(".fchip").forEach(c=>c.classList.toggle("act",c.dataset.f==="all"));
+  SFX.click(); renderQ(); showView("quizView");
+}
+function renderQ(){
+  const sj=SUBJS[curSubjIdx], st=sj.subs.find(x=>x.id===curSubId), qs=filteredQs(), x=subStats(curSubId);
+  $("qTitle").textContent=`${sj.full} • ${st.t}`;
+  $("qMini").textContent=`Betul: ${x.ok} • Salah: ${x.bad} • Baki: ${x.tot-x.done}`;
+  $("qFil").style.width=`${Math.max(2,x.done/x.tot*100)}%`;
+
+  if(!qs.length){
+    $("qNum").textContent="Tiada soalan"; $("vStage").innerHTML=drawVis({ty:"b",em:"🎉",col:"#22c55e",ti:"Tahniah!",su:"Tiada soalan dalam penapis ini."});
+    $("qTxt").textContent="Tiada soalan sepadan dengan penapis semasa. Tukar penapis ke 'Semua (50)'.";
+    $("chBox").innerHTML=""; $("fbBox").classList.add("hidden"); $("ntBox").classList.add("hidden");
+    return;
+  }
+  curPos=Math.max(0,Math.min(curPos,qs.length-1));
+  const q=qs[curPos], rec=S.ans[curSubId]||{}, picked=rec[q.i], answered=picked!==undefined;
+  $("qNum").textContent=`Soalan ${q.i+1} / 50 (${curPos+1}/${qs.length} ditapis)`;
+  $("qLvl").textContent=q.lv==="high"?"🔥 Aras Tinggi (KBAT)":"📘 Aras Sederhana";
+  $("qLvl").className=`lpill ${q.lv}`;
+  $("vStage").innerHTML=drawVis(q.vs);
+  $("qTxt").textContent=q.q;
+
+  const box=$("chBox"); box.innerHTML="";
+  q.opts.forEach((opt,idx)=>{
+    const b=document.createElement("button");
+    b.className="cbtn";
+    b.innerHTML=`<span class="ckey">${idx===0?"A":"B"}</span><span>${esc(opt)}</span>`;
+    if(answered){
+      b.disabled=true;
+      if(idx===q.ans) b.classList.add("ok");
+      else if(idx===picked && picked!==q.ans) b.classList.add("bad");
+    } else b.onclick=()=>pickAns(q,idx);
+    box.appendChild(b);
+  });
+
+  const fb=$("fbBox");
+  if(answered){
+    const good=(picked===q.ans);
+    fb.className=`fb ${good?"ok":"bad"}`;
+    fb.innerHTML=`<span>${good?"🎉 Tahniah! Jawapan kamu BETUL!":"💡 Belum tepat. Jawapan betul ialah "+(q.ans===0?"A":"B")+"."}</span><span>${good?"+1 ⭐":"Rujuk nota di bawah"}</span>`;
+    fb.classList.remove("hidden");
+    showNote=true;
+  } else fb.classList.add("hidden");
+
+  $("ntTxt").textContent=q.nt;
+  $("ntBox").classList.toggle("hidden",!showNote);
+  $("btnNote").textContent=showNote?"🙈 Sorok Nota":"💡 Lihat Nota";
+  $("btnQP").disabled=(curPos===0);
+  $("btnQN").textContent=(curPos===qs.length-1)?"Selesai ✓":"Seterusnya ▶";
+  renderMap(q.i);
+}
+function pickAns(q,idx){
+  if(!S.ans[curSubId]) S.ans[curSubId]={};
+  S.ans[curSubId][q.i]=idx;
+  const good=(idx===q.ans);
+  if(good){
+    S.streak++; if(S.streak>S.bestStreak) S.bestStreak=S.streak;
+    if(S.streak%5===0){SFX.fan(); burst(55); toast(`🔥 Streak ${S.streak} betul berturut-turut!`);}
+    else{SFX.ok(); burst(24);}
+  } else {S.streak=0; SFX.bad();}
+  saveS(); showNote=true; renderQ();
+}
+function renderMap(curI){
+  const m=$("qMap"); m.classList.toggle("hidden",!mapOpen); if(!mapOpen) return;
+  const qs=getQs(curSubId), rec=S.ans[curSubId]||{};
+  m.innerHTML=qs.map(q=>{
+    const a=rec[q.i], cls=["qd",q.lv==="high"?"hi":"",q.i===curI?"cur":""];
+    if(a!==undefined) cls.push(a===q.ans?"ok":"bad");
+    return `<button class="${cls.join(" ")}" onclick="window._jump(${q.i})">${q.i+1}</button>`;
+  }).join("");
+}
+window._jump=qi=>{
+  curFilt="all"; document.querySelectorAll(".fchip").forEach(c=>c.classList.toggle("act",c.dataset.f==="all"));
+  curPos=qi; showNote=false; SFX.click(); renderQ();
+};
+
+/* ── 13. DOWNLOAD / EXPORT (PNG, CSV, PDF/PRINT, JSON) ── */
+function dlBlob(blob,name){
+  const u=URL.createObjectURL(blob), a=document.createElement("a");
+  a.href=u; a.download=name; document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(()=>URL.revokeObjectURL(u),1000);
+}
+function exportCSV(filterSubj=null){
+  const rows=[["Nama Murid","Kelas","Subjek","Subtopik","Sederhana Dijawab","Sederhana Betul","KBAT Dijawab","KBAT Betul","Jumlah Dijawab","Jumlah Betul","Peratus Tepat (%)"]];
+  SUBJS.forEach(sj=>{
+    if(filterSubj && sj.id!==filterSubj) return;
+    sj.subs.forEach(st=>{
+      const x=subStats(st.id);
+      rows.push([S.prof.name,S.prof.cls,sj.full,`${st.c}: ${st.t}`,x.mD,x.mOk,x.hD,x.hOk,x.done,x.ok,x.acc]);
+    });
+  });
+  const csv="\uFEFF"+rows.map(r=>r.map(v=>`"${String(v).replace(/"/g,'""')}"`).join(",")).join("\n");
+  dlBlob(new Blob([csv],{type:"text/csv;charset=utf-8"}),`Laporan_Prestasi_${S.prof.name.replace(/\s+/g,"_")}${filterSubj?"_"+filterSubj:""}.csv`);
+  toast("📊 Laporan CSV berjaya dimuat turun!");
+}
+function exportPNG(){
+  const cv=document.createElement("canvas"); cv.width=980; cv.height=620;
+  const g=cv.getContext("2d"), A=allStats();
+  const bg=g.createLinearGradient(0,0,980,620); bg.addColorStop(0,"#0f172a"); bg.addColorStop(.55,"#1e1b4b"); bg.addColorStop(1,"#4c1d95");
+  g.fillStyle=bg; g.fillRect(0,0,980,620);
+  g.fillStyle="#facc15"; g.font="bold 30px sans-serif"; g.fillText(`Kad Prestasi 3D — ${S.prof.name} (${S.prof.cls})`,46,62);
+  g.fillStyle="#cbd5e1"; g.font="17px sans-serif"; g.fillText(`${S.prof.sch} • ${new Date().toLocaleDateString("ms-MY")}`,46,94);
+
+  // Donut
+  const cx=215, cy=325, r=112, lw=42;
+  const parts=[{v:A.ok,c:"#22c55e"},{v:A.bad,c:"#f43f5e"},{v:Math.max(0,A.tot-A.done),c:"rgba(255,255,255,0.2)"}];
+  let st=-Math.PI/2;
+  parts.forEach(p=>{const a=(p.v/A.tot)*Math.PI*2; g.beginPath(); g.arc(cx,cy,r,st,st+a); g.strokeStyle=p.c; g.lineWidth=lw; g.stroke(); st+=a;});
+  g.fillStyle="#fff"; g.textAlign="center"; g.font="bold 46px sans-serif"; g.fillText(`${A.acc}%`,cx,cy+8);
+  g.fillStyle="#cbd5e1"; g.font="18px sans-serif"; g.fillText(`${A.ok} Betul / ${A.done}`,cx,cy+38);
+  g.textAlign="left"; g.font="18px sans-serif"; g.fillStyle="#4ade80"; g.fillText(`● Betul: ${A.ok}`,76,508);
+  g.fillStyle="#fb7185"; g.fillText(`● Salah: ${A.bad}`,210,508); g.fillStyle="#facc15"; g.fillText(`⭐ Bintang: ${A.stars}`,76,544);
+
+  // Bars
+  g.fillStyle="#fff"; g.font="bold 22px sans-serif"; g.fillText("Prestasi Mengikut Subjek",420,164);
+  SUBJS.forEach((sj,i)=>{
+    const y=214+i*62, x=subjStats(sj);
+    g.fillStyle="#f8fafc"; g.font="bold 17px sans-serif"; g.fillText(`${sj.full}`,420,y);
+    g.textAlign="right"; g.fillStyle="#fde047"; g.fillText(`${x.done}/${x.tot} • ${x.acc}%`,926,y); g.textAlign="left";
+    g.fillStyle="rgba(255,255,255,0.16)"; g.fillRect(420,y+10,506,18);
+    g.fillStyle=sj.col; g.fillRect(420,y+10,Math.max(4,506*(x.done/x.tot)),18);
+  });
+  cv.toBlob(b=>{if(b){dlBlob(b,`Kad_Prestasi_${S.prof.name.replace(/\s+/g,"_")}.png`);toast("🖼️ Kad PNG berjaya dimuat turun!");}},"image/png");
+}
+function exportJSON(){
+  dlBlob(new Blob([JSON.stringify(S,null,2)],{type:"application/json"}),`Sandaran_Raihan_D6.json`);
+  toast("💾 Fail sandaran JSON dimuat turun!");
+}
+function toast(msg){
+  const old=document.querySelector(".toast"); if(old) old.remove();
+  const d=document.createElement("div"); d.className="toast"; d.textContent=msg; document.body.appendChild(d);
+  setTimeout(()=>d.remove(),2600);
+}
+
+/* ── 14. EVENT WIRING ── */
+$("btnHome").onclick=()=>{SFX.click(); renderDash(); showView("hubView");};
+$("btnBackHub").onclick=()=>{SFX.click(); renderDash(); showView("hubView");};
+$("btnBackSub").onclick=()=>openSubject(curSubjIdx);
+$("btnAudio").onclick=()=>{SFX.on=S.audio=!S.audio;$("btnAudio").textContent=`🔊 Audio: ${SFX.on?"ON":"OFF"}`;saveS();if(SFX.on)SFX.click();};
+$("btnTheme").onclick=()=>{S.theme=S.theme==="dark"?"light":"dark";document.documentElement.dataset.theme=S.theme;saveS();SFX.click();$("btnTheme").textContent=S.theme==="dark"?"🌙 Tema":"☀️ Tema";};
+$("mOrbit").onclick=()=>{mode3d="orbit";$("mOrbit").classList.add("act");$("mCar").classList.remove("act");SFX.sw();};
+$("mCar").onclick=()=>{mode3d="carousel";$("mCar").classList.add("act");$("mOrbit").classList.remove("act");SFX.sw();};
+$("btnAuto").onclick=()=>{autoSpin=!autoSpin;$("btnAuto").textContent=autoSpin?"⏸️ Auto: ON":"▶️ Auto: OFF";SFX.click();};
+$("btnPrev3d").onclick=()=>focusSubj(curSubjIdx-1);
+$("btnNext3d").onclick=()=>focusSubj(curSubjIdx+1);
+$("btnOpenSub").onclick=()=>openSubject(curSubjIdx);
+$("btnCsvSubj").onclick=()=>exportCSV(SUBJS[curSubjIdx].id);
+
+document.querySelectorAll(".fchip").forEach(c=>c.onclick=()=>{
+  document.querySelectorAll(".fchip").forEach(x=>x.classList.remove("act"));
+  c.classList.add("act"); curFilt=c.dataset.f; curPos=0; showNote=false; SFX.click(); renderQ();
+});
+$("btnQP").onclick=()=>{if(curPos>0){curPos--;showNote=false;SFX.click();renderQ();}};
+$("btnQN").onclick=()=>{const qs=filteredQs();if(curPos<qs.length-1){curPos++;showNote=false;SFX.click();renderQ();}else{SFX.fan();burst(40);toast("🎉 Semua soalan dalam paparan ini selesai!");openSubject(curSubjIdx);}};
+$("btnNote").onclick=()=>{showNote=!showNote;SFX.click();$("ntBox").classList.toggle("hidden",!showNote);$("btnNote").textContent=showNote?"🙈 Sorok Nota":"💡 Lihat Nota";};
+$("btnMap").onclick=()=>{mapOpen=!mapOpen;SFX.click();const qs=filteredQs();renderMap(qs[curPos]?qs[curPos].i:-1);};
+$("btnSpeak").onclick=()=>{const qs=filteredQs();if(qs[curPos]) SFX.say(qs[curPos].q,SUBJS[curSubjIdx].lang);};
+$("btnRstSub").onclick=()=>{if(confirm("Padam semua jawapan bagi subtopik ini dan mula semula?")){delete S.ans[curSubId];saveS();curPos=0;showNote=false;renderQ();toast("🔄 Subtopik di-reset.");}};
+
+// Modals
+const openProf=()=>{
+  $("inN").value=S.prof.name;$("inC").value=S.prof.cls;$("inS").value=S.prof.sch;$("inA").value=S.prof.av;
+  $("profM").classList.remove("hidden"); SFX.click();
+};
+$("btnProf").onclick=openProf; $("avClick").onclick=openProf;
+$("clP").onclick=()=>$("profM").classList.add("hidden");
+$("svP").onclick=()=>{
+  S.prof={name:$("inN").value.trim()||"Raihan",cls:$("inC").value.trim()||"Darjah 6",sch:$("inS").value.trim()||"Sekolah Kebangsaan",av:Number($("inA").value)||0};
+  saveS(); $("profM").classList.add("hidden"); renderDash(); SFX.ok(); toast("✅ Profil disimpan!");
+};
+$("btnExport").onclick=()=>{$("exportModal").classList?.remove("hidden");$("expM").classList.remove("hidden");SFX.click();};
+$("clE").onclick=()=>$("expM").classList.add("hidden");
+$("ePng").onclick=exportPNG; $("qPng").onclick=exportPNG;
+$("eCsv").onclick=()=>exportCSV(); $("qCsv").onclick=()=>exportCSV();
+$("ePrn").onclick=()=>{SFX.click();window.print();}; $("qPrn").onclick=()=>{SFX.click();window.print();};
+$("eJsn").onclick=exportJSON;
+$("iJsn").onchange=e=>{
+  const f=e.target.files[0]; if(!f) return;
+  const rd=new FileReader();
+  rd.onload=()=>{try{const p=JSON.parse(rd.result);if(p && p.ans){S=Object.assign(defState(),p);saveS();document.documentElement.dataset.theme=S.theme;renderDash();$("expM").classList.add("hidden");toast("✅ Sandaran dipulihkan!");}}catch(err){toast("❌ Fail JSON tidak sah.");}};
+  rd.readAsText(f); e.target.value="";
+};
+$("eRst").onclick=()=>{if(confirm("Padam SEMUA kemajuan bagi kesemua 6 subjek?")){S.ans={};S.streak=0;S.bestStreak=0;saveS();renderDash();$("expM").classList.add("hidden");toast("🗑️ Semua rekod telah dipadam.");}};
+
+// Keyboard Shortcuts
+addEventListener("keydown",e=>{
+  if(e.target.tagName==="INPUT"||e.target.tagName==="SELECT") return;
+  if(!$("hubView").classList.contains("hidden")){
+    if(e.key==="ArrowLeft") focusSubj(curSubjIdx-1);
+    else if(e.key==="ArrowRight") focusSubj(curSubjIdx+1);
+  } else if(!$("quizView").classList.contains("hidden")){
+    const qs=filteredQs(), q=qs[curPos]; if(!q) return;
+    if(e.key==="ArrowLeft") $("btnQP").click();
+    else if(e.key==="ArrowRight") $("btnQN").click();
+    else if(e.key.toLowerCase()==="h") $("btnNote").click();
+    else if(e.key==="1"||e.key.toLowerCase()==="a"){const b=$("chBox").children[0];if(b&&!b.disabled)b.click();}
+    else if(e.key==="2"||e.key.toLowerCase()==="b"){const b=$("chBox").children[1];if(b&&!b.disabled)b.click();}
+  }
+});
+
+/* ── 15. INIT ── */
+document.documentElement.dataset.theme=S.theme;
+SFX.on=S.audio;
+$("btnAudio").textContent=`🔊 Audio: ${SFX.on?"ON":"OFF"}`;
+$("btnTheme").textContent=S.theme==="dark"?"🌙 Tema":"☀️ Tema";
+build3D();
+renderDash();
+tick();
+})();
+</script>
+</body>
+</html>
